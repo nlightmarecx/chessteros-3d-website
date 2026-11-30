@@ -13,7 +13,7 @@ import { Loader } from "../components";
 import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
 import CosmosIntro from "../scenes/CosmosIntro";
 import {
-  CUBE_BG_OUTER,
+  CUBE_EDGE_COLOR,
   GATE_PLACEHOLDER_INTERVAL_MS,
   GATE_PLACEHOLDERS,
   SCROLL_PAGES,
@@ -233,7 +233,7 @@ const Cosmos = () => {
   return (
     <div
       className="relative font-poppins text-white"
-      style={{ backgroundColor: CUBE_BG_OUTER }}
+      style={{ backgroundColor: CUBE_EDGE_COLOR }}
     >
       <div className="fixed inset-0">
         <Canvas
@@ -250,13 +250,13 @@ const Cosmos = () => {
         </Canvas>
       </div>
 
-      {/* Covers the canvas in the box's background colour until the scene has
+      {/* Covers the canvas in the picture's edge colour until the scene has
           loaded, then fades out, so nothing jumps from black to space. */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[15] transition-opacity duration-[1200ms] ease-out"
         style={{
-          backgroundColor: CUBE_BG_OUTER,
+          backgroundColor: CUBE_EDGE_COLOR,
           opacity: sceneReady ? 0 : 1,
         }}
       />

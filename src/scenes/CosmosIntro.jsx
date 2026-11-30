@@ -8,10 +8,7 @@ import {
   BACKGROUND_TEXTURE,
   CAMERA_KEYFRAMES,
   CUBE_ART,
-  CUBE_BG_INNER,
-  CUBE_BG_OUTER,
   CUBE_EMISSIVE,
-  CUBE_IMAGE_ASPECT,
   CUBE_SIZE,
   CUBE_SPIN_SPEED,
   MAX_SCROLL_SPEED,
@@ -32,14 +29,13 @@ import GrassPlanet from "./GrassPlanet";
 const FOV = 75;
 const FOV_FACTOR = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
-// Distance from the box face for the opening shot, so the picture on the face
-// fills the screen. On portrait screens it shows the middle 60% of the picture
+// Distance from the box face for the opening shot, so the square picture
+// fills the screen. On landscape screens it fits the face's width (the top and
+// bottom are cropped); on portrait screens it shows the middle 60% of the width
 // (enough for the title) instead of cropping it to a sliver.
 function openingDistance(aspect) {
-  const picW = CUBE_SIZE;
-  const picH = CUBE_SIZE / CUBE_IMAGE_ASPECT;
-  if (aspect < 1) return (picW * 0.6) / (FOV_FACTOR * aspect);
-  return 0.97 * Math.min(picW / (FOV_FACTOR * aspect), picH / FOV_FACTOR);
+  if (aspect < 1) return (CUBE_SIZE * 0.6) / (FOV_FACTOR * aspect);
+  return (0.97 * CUBE_SIZE) / (FOV_FACTOR * aspect);
 }
 
 const smoothstep = (t) => t * t * (3 - 2 * t);
@@ -105,53 +101,29 @@ function ScrollSmoother({ progressRef, smoothRef }) {
   return null;
 }
 
-// Builds the square face texture: the picture centred on a radial gradient,
-// with its top and bottom edges faded into the background.
+// The face texture: the picture cover-cropped to its centre square (never
+// stretched), so it fills the whole face.
 function useBoxFace(art) {
   const { gl } = useThree();
   return useMemo(() => {
-    const S = 2048;
+    const { width: w, height: h } = art.image;
+    const side = Math.min(w, h);
+    const S = Math.min(2048, Math.max(512, side));
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = S;
-    const ctx = canvas.getContext("2d");
-    const bg = ctx.createRadialGradient(
-      S / 2,
-      S / 2,
-      0,
-      S / 2,
-      S / 2,
-      S * 0.72,
-    );
-    bg.addColorStop(0, CUBE_BG_INNER);
-    bg.addColorStop(1, CUBE_BG_OUTER);
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, S, S);
-
-    const h = Math.round(S / CUBE_IMAGE_ASPECT);
-    const top = Math.round((S - h) / 2);
-    const pic = document.createElement("canvas");
-    pic.width = S;
-    pic.height = h;
-    const pctx = pic.getContext("2d");
-    pctx.drawImage(art.image, 0, 0, S, h);
-    // Feather the picture's top and bottom edges (and a little at the sides).
-    pctx.globalCompositeOperation = "destination-in";
-    const fv = pctx.createLinearGradient(0, 0, 0, h);
-    fv.addColorStop(0, "rgba(0,0,0,0)");
-    fv.addColorStop(0.12, "rgba(0,0,0,1)");
-    fv.addColorStop(0.88, "rgba(0,0,0,1)");
-    fv.addColorStop(1, "rgba(0,0,0,0)");
-    pctx.fillStyle = fv;
-    pctx.fillRect(0, 0, S, h);
-    const fh = pctx.createLinearGradient(0, 0, S, 0);
-    fh.addColorStop(0, "rgba(0,0,0,0)");
-    fh.addColorStop(0.03, "rgba(0,0,0,1)");
-    fh.addColorStop(0.97, "rgba(0,0,0,1)");
-    fh.addColorStop(1, "rgba(0,0,0,0)");
-    pctx.fillStyle = fh;
-    pctx.fillRect(0, 0, S, h);
-    ctx.drawImage(pic, 0, top);
-
+    canvas
+      .getContext("2d")
+      .drawImage(
+        art.image,
+        (w - side) / 2,
+        (h - side) / 2,
+        side,
+        side,
+        0,
+        0,
+        S,
+        S,
+      );
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = gl.capabilities.getMaxAnisotropy();
