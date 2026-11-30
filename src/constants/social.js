@@ -24,4 +24,4 @@ export const SOCIAL_LINKS = [
 ];
 
 // Where the visitor's name from the landing-page gate is kept for this tab.
-export const VISITOR_NAME_KEY = "diym:visitorName";
+export const VISITOR_NAME_KEY = "diyb:visitorName";

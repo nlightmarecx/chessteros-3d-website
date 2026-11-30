@@ -17,7 +17,7 @@ const HomeInfo = ({ currentStage }) => {
     const name = visitorName();
     return (
       <h1 className='sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5'>
-        Welcome to the World of <span className='font-semibold mx-1 text-white'>DIYM</span>
+        Welcome to the World of <span className='font-semibold mx-1 text-white'>DIYB</span>
         {name && <>, <span className='font-semibold'>{name}</span></>}
       </h1>
     );

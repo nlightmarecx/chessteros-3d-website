@@ -27,7 +27,7 @@ const About = () => {
 
       <div className="mt-5 flex flex-col gap-3 text-slate-500">
         <p>
-          Founder of DIYM Studio and Chessteros, maker, 3D designer and web
+          Founder of DIYB Studio and Chessteros, maker, 3D designer and web
           developer from Tbilisi, Georgia. I turn physical objects into stories:
           hand-cast chess pieces, smart toys with NFC tags, and interactive 3D
           web experiences.

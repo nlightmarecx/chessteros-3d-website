@@ -1,6 +1,6 @@
-# DIYM Website
+# DIYB Website
 
-A scroll-driven 3D story website for **DIYM**. (Chessteros will be a separate
+A scroll-driven 3D story website for **DIYB** (Door Inside Your Brain Studio). (Chessteros will be a separate
 web app later; this repo does not cover it.)
 
 The site opens zoomed in on a logo. As you scroll, the camera pulls
@@ -30,9 +30,9 @@ This project is built on the work of others. Thank you to both authors.
 - **Icons:** the social icons come from [react-icons](https://react-icons.github.io/react-icons/)
   (MIT). They are [Font Awesome Free](https://fontawesome.com/license/free)
   icons, licensed CC BY 4.0.
-- **Own assets:** `public/cube-face.png` (the DIYM "Door Inside Your Brain"
+- **Own assets:** `public/cube-face.png` (the DIYB "Door Inside Your Brain"
   artwork) and `public/space-background.jpg` (generated with Google Gemini) are
-  DIYM's own.
+  DIYB's own.
 
 **License note:** neither upstream repository has a license. Their code and
 assets remain the property of their authors. They are used here for learning and
@@ -129,7 +129,7 @@ pull request and every push to `main`.
 ### Replacing borrowed work
 
 Because neither upstream repository has a license, the plan is to replace the
-borrowed code and assets with our own before this becomes the public DIYM
+borrowed code and assets with our own before this becomes the public DIYB
 site:
 
 - [ ] Own 3D models in place of Adrian's Sketchfab models (island, fox, bird, plane, sky)

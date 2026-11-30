@@ -9,7 +9,7 @@ const Footer = () => {
 
       <div className='footer-container'>
         <p>
-          © 2026 <strong>DIYM Studio</strong> · Luka Bagdavadze
+          © 2026 <strong>DIYB Studio</strong> · Luka Bagdavadze
         </p>
 
         <div className='flex gap-3 justify-center items-center'>

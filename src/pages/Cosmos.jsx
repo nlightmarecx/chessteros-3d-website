@@ -244,12 +244,12 @@ const Cosmos = () => {
       <header
         className={`fixed inset-x-0 top-0 z-20 flex items-start justify-between px-5 py-4 sm:px-8 sm:py-6 ${fade}`}
       >
-        <Link to="/" className="leading-tight" aria-label="DIYM home">
+        <Link to="/" className="leading-tight" aria-label="DIYB home">
           <span className="block text-lg font-semibold tracking-[0.2em]">
-            DIYM
+            DIYB
           </span>
           <span className="block text-[10px] uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">
-            Door Inside Your Mind Studio
+            Door Inside Your Brain Studio
           </span>
         </Link>
         <nav className="flex gap-3 pt-1 text-xs text-white/70 sm:gap-4 sm:text-sm">
