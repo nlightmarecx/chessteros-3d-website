@@ -6,7 +6,7 @@ import { About, Contact, Cosmos, Home, Projects } from "./pages";
 const App = () => {
   return (
     <main className="bg-slate-300/20">
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <Routes>
           {/* New: the DIYB cosmic intro is the landing page. */}
           <Route path="/" element={<Cosmos />} />
