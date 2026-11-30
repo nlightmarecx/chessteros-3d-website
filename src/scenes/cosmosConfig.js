@@ -105,7 +105,5 @@ export const GATE_PLACEHOLDERS = [
   "Non-Profit Organization",
   "Government Agency",
   "Non-Government Organization",
-  "Company",
-  "...",
 ];
 export const GATE_PLACEHOLDER_INTERVAL_MS = 2500;

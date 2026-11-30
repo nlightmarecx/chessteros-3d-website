@@ -88,7 +88,7 @@ damped so it feels smooth in both directions:
 | 0.1 to 0.3  | Space, stars and the torus come into view                       |
 | 0.3 to 0.48 | The camera travels out into space                               |
 | 0.48 to 1   | It turns toward the planet: planet big on the left, torus small |
-| 1           | "Type WHO ARE YOU" and Proceed to the island                    |
+| 1           | "Type Who Are You and Proceed" gate to the island               |
 
 The name a visitor types is kept for that browser tab only (sessionStorage) and
 shown on the island's first box. If the visitor has turned on "reduce motion"

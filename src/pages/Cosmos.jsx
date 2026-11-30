@@ -137,11 +137,13 @@ function VisitorGate({ reducedMotion }) {
       onSubmit={submit}
       className="pointer-events-auto mx-auto flex w-full max-w-md flex-col items-center gap-4 text-center"
     >
+      {/* Sized so the line spans about the width of the input row below. */}
       <p
-        className="text-lg font-medium text-white/90 sm:text-xl"
+        className="w-full whitespace-nowrap text-center text-[clamp(1.1rem,5.2vw,1.6rem)] font-normal text-white/90"
         aria-hidden="true"
       >
-        Type WHO ARE YOU
+        Type <strong className="font-semibold text-white">Who Are You</strong>{" "}
+        and Proceed
       </p>
       <label htmlFor="visitor-name" className="sr-only">
         Who are you?
@@ -186,10 +188,10 @@ function VisitorGate({ reducedMotion }) {
         </div>
         <button
           type="submit"
-          className="min-h-[44px] min-w-[44px] whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-5 text-base font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40"
+          className="min-h-[44px] min-w-[44px] whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-4 text-base font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40"
           disabled={!name.trim()}
         >
-          Proceed →
+          Go →
         </button>
       </div>
     </form>
