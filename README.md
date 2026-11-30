@@ -26,7 +26,13 @@ This project is built on the work of others. Thank you to both authors.
   by Jeff Delaney ([Fireship](https://www.youtube.com/@Fireship) tutorial). The
   scroll-driven idea (a textured cube, a torus, 200 stars, a space background
   and a moon) comes from this demo, rebuilt here in react-three-fiber.
-  `public/moon.jpg`, `public/normal.jpg` and `public/space.jpg` are his files.
+  `public/moon.jpg` and `public/normal.jpg` are his files.
+- **Icons:** the social icons come from [react-icons](https://react-icons.github.io/react-icons/)
+  (MIT). They are [Font Awesome Free](https://fontawesome.com/license/free)
+  icons, licensed CC BY 4.0.
+- **Own assets:** `public/cube-face.png` (the DIYM "Door Inside Your Brain"
+  artwork) and `public/space-background.jpg` (generated with Google Gemini) are
+  DIYM's own.
 
 **License note:** neither upstream repository has a license. Their code and
 assets remain the property of their authors. They are used here for learning and
@@ -35,34 +41,50 @@ replace the borrowed assets or get the authors' permission.
 
 ## What is new in this repo
 
-| Path                         | What it is                                                  |
-| ---------------------------- | ----------------------------------------------------------- |
-| `src/pages/Cosmos.jsx`       | The landing page (`/`): scroll track, captions, scroll hint |
-| `src/scenes/CosmosIntro.jsx` | The 3D scene: logo cube, torus, stars, moon, camera path    |
-| `public/logo.png`            | **Placeholder logo** (see below)                            |
-| `eslint.config.js` etc.      | Tooling: ESLint 9, Prettier, EditorConfig, CI               |
+| Path                         | What it is                                                        |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `src/pages/Cosmos.jsx`       | The landing page (`/`): overlay, scroll track, "who are you" gate |
+| `src/scenes/CosmosIntro.jsx` | The 3D scene: logo box, torus, stars, moon, camera path           |
+| `src/scenes/cosmosConfig.js` | **All the tunable settings** for the scene (see below)            |
+| `src/constants/social.js`    | Social media links on the landing page                            |
+| `src/constants/index.js`     | Content of the About and Projects pages                           |
+| `eslint.config.js` etc.      | Tooling: ESLint 9, Prettier, EditorConfig, CI                     |
 
-### The logo is a placeholder
+### Tuning the scene
 
-`public/logo.png` is a generated placeholder (a gold knight and "CHESSTEROS" on
-a dark chessboard). To use the real logo, save a square PNG (1024 × 1024 works
-well) over `public/logo.png`. It is printed on all six faces of the cube.
+Open `src/scenes/cosmosConfig.js`. Every setting has a comment. The most useful:
+
+| Setting               | What it changes                                           |
+| --------------------- | --------------------------------------------------------- |
+| `TORUS_SPIN_SPEED`    | How fast the torus tumbles, per axis (radians per second) |
+| `TORUS_COLOR`         | Torus colour (start: deep blue-grey `#2b3445`)            |
+| `CUBE_SPIN_SPEED`     | How fast the logo box spins once you scroll               |
+| `MOON_POSITION`       | Where the moon is: `[x, y, z]`, negative x = left         |
+| `MOON_RADIUS`         | Moon size                                                 |
+| `MOON_SPIN_SPEED`     | Moon rotation                                             |
+| `BACKGROUND_DARKNESS` | 0 = bright space, 1 = black                               |
+| `SCROLL_PAGES`        | Page length in screens: more = slower trip                |
+| `CAMERA_KEYFRAMES`    | Where the camera is at each point of the scroll           |
+
+Save the file while `npm run dev` is running and the browser updates by itself.
 
 ### How the scroll works
 
-The page is five screens tall. Scroll progress (0 to 1) moves the camera along
-these keyframes, eased and damped so it feels smooth in both directions:
+Scroll progress (0 to 1) moves the camera along `CAMERA_KEYFRAMES`, eased and
+damped so it feels smooth in both directions:
 
-| Progress   | What you see                                      |
-| ---------- | ------------------------------------------------- |
-| 0          | The logo face fills the screen, like a flat image |
-| 0 to 0.3   | The camera pulls back; the cube's edges appear    |
-| 0.3 to 0.7 | Space, stars and the large torus come into view   |
-| 0.7 to 1   | The camera turns and the moon appears             |
+| Progress    | What you see                                                |
+| ----------- | ----------------------------------------------------------- |
+| 0           | The logo picture fills the screen, like a flat image        |
+| 0 to 0.12   | The camera pulls back; the box's edges appear               |
+| 0.12 to 0.4 | Space, stars and the torus come into view                   |
+| 0.4 to 0.62 | The camera travels far out into space                       |
+| 0.62 to 1   | It turns toward the moon: moon big on the left, torus small |
+| 1           | "Type who you are to continue to the island"                |
 
-The keyframes are at the top of `src/scenes/CosmosIntro.jsx`. If the visitor
-has turned on "reduce motion" in their system settings, the idle spinning is
-reduced.
+The name a visitor types is kept for that browser tab only (sessionStorage) and
+shown on the island's first box. If the visitor has turned on "reduce motion"
+in their system settings, the idle spinning is reduced.
 
 ## Setup (Windows, Git Bash)
 
