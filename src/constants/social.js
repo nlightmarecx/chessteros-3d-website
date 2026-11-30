@@ -1,14 +1,25 @@
 // Social media links shown on the landing page. Edit the URLs here only.
-// TODO(Luka): replace the "#" placeholders with the real profile URLs.
 export const SOCIAL_LINKS = [
-  { id: "facebook", label: "Facebook", url: "#" },
-  { id: "instagram", label: "Instagram", url: "#" },
-  { id: "tiktok", label: "TikTok", url: "#" },
-  { id: "youtube", label: "YouTube", url: "#" },
+  {
+    id: "facebook",
+    label: "Facebook",
+    url: "https://www.facebook.com/DIYMindStudio",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    url: "https://www.instagram.com/diym.studio/",
+  },
+  { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@diym.studio" },
+  {
+    id: "youtube",
+    label: "YouTube",
+    url: "https://www.youtube.com/@_luka_bagdavadze",
+  },
   {
     id: "linkedin",
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/luka-bagdavadze/",
+    url: "https://www.linkedin.com/company/103666551",
   },
 ];
 
