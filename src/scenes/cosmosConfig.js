@@ -33,22 +33,34 @@ export const CUBE_EMISSIVE = 0.6;
 // the box settles face-on again when you scroll back to the top.
 export const CUBE_SPIN_SPEED = { x: 0.15, y: 0.35 };
 
-// ---- Moon --------------------------------------------------------------------
+// ---- Grassy planet (with one rose) ------------------------------------------
 // [x, y, z]: negative x is left, larger z is further back along the camera path.
-// It sits far to the left of the torus and only comes into view in the last
-// part of the scroll, when the camera turns toward it.
-export const MOON_POSITION = [-120, 10, 143];
-export const MOON_RADIUS = 30;
-export const MOON_SPIN_SPEED = { x: 0.01, y: 0.06 };
-// Strength of the moon's surface bumps (0 = smooth, 1 = full relief).
-export const MOON_BUMPINESS = 0.35;
+// It sits to the left of the torus and comes into view in the second half of
+// the scroll, when the camera turns toward it.
+export const PLANET_POSITION = [-120, 10, 143];
+export const PLANET_RADIUS = 30;
+// Spin around the rose's axis (radians per second), so the rose stays in view.
+export const PLANET_SPIN_SPEED = 0.05;
+export const PLANET_SOIL_COLOR = "#4a8a1f"; // the ground under the grass
+
+// Grass blades on the planet. More = denser but heavier for the computer.
+export const GRASS_COUNT = 16000;
+export const GRASS_COUNT_LOW = 3000; // used on phones and slower computers
+export const GRASS_HEIGHT = [1.4, 3.2]; // [shortest, tallest] blade
+export const GRASS_COLOR_ROOT = "#2e6b16"; // deep green at the bottom
+export const GRASS_COLOR_TIP = "#e8ec5a"; // warm yellow-green at the tip
+export const GRASS_WIND = 1; // 0 = still, 1 = gentle breeze, 2 = windy
+
+// The rose on top of the planet.
+export const ROSE_COLOR = "#c8102e";
+export const ROSE_HEIGHT = 11; // world units (the planet radius is 30)
 
 // ---- Space -------------------------------------------------------------------
 export const STAR_COUNT = 200;
 export const STAR_SPREAD = 220; // stars are scattered inside a cube this wide
 export const BACKGROUND_TEXTURE = "/space-background.jpg";
 // 0 = background at full brightness, 1 = completely black.
-// Also dims the ambient light; the key light stays so the moon and torus read.
+// Also dims the ambient light; the key light stays so the planet and torus read.
 export const BACKGROUND_DARKNESS = 0.55;
 
 // ---- Scrolling ---------------------------------------------------------------
@@ -73,14 +85,14 @@ export const CAMERA_KEYFRAMES = [
     pos: [0, 3, 110],
     look: [0, 0, 0],
     posNarrow: [0, 3, 150],
-  }, // far out in space; the moon is still out of view, off to the left
+  }, // far out in space; the planet is still out of view, off to the left
   {
     at: 1,
     pos: [-80, 10, 200],
     look: [-91, 9, 101],
     posNarrow: [-80, 10, 330],
     lookNarrow: [-79, 9, 230],
-  }, // close to the moon (big, left); torus and box far away, small, on the right
+  }, // close to the planet (big, left); torus and box far away, small, on the right
 ];
 
 // When "reduce motion" is on in the visitor's system settings, all idle spins

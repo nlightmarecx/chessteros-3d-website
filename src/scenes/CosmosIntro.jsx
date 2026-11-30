@@ -15,10 +15,6 @@ import {
   CUBE_SIZE,
   CUBE_SPIN_SPEED,
   MAX_SCROLL_SPEED,
-  MOON_BUMPINESS,
-  MOON_POSITION,
-  MOON_RADIUS,
-  MOON_SPIN_SPEED,
   REDUCED_MOTION_FACTOR,
   STAR_COUNT,
   STAR_SPREAD,
@@ -29,6 +25,7 @@ import {
   TORUS_SPIN_SPEED,
   TORUS_TUBE,
 } from "./cosmosConfig";
+import GrassPlanet from "./GrassPlanet";
 
 // All tunable numbers live in ./cosmosConfig.js. This file is the machinery.
 
@@ -69,16 +66,6 @@ function cameraTarget(progress, aspect, outPos, outLook) {
   const [bPos, bLook] = keyframeValues(K[i + 1], aspect);
   outPos.set(...aPos).lerp(tmp.set(...bPos), t);
   outLook.set(...aLook).lerp(tmp.set(...bLook), t);
-}
-
-function useSrgb(...textures) {
-  useLayoutEffect(() => {
-    for (const tex of textures) {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, textures);
 }
 
 function CameraRig({ progressRef }) {
@@ -263,29 +250,6 @@ function Stars() {
   );
 }
 
-function Moon({ motion }) {
-  const [moonMap, normalMap] = useTexture(["/moon.jpg", "/normal.jpg"]);
-  useSrgb(moonMap);
-  const ref = useRef();
-
-  useFrame((_, delta) => {
-    const d = Math.min(delta, 0.1) * motion;
-    ref.current.rotation.x += MOON_SPIN_SPEED.x * d;
-    ref.current.rotation.y += MOON_SPIN_SPEED.y * d;
-  });
-
-  return (
-    <mesh ref={ref} position={MOON_POSITION}>
-      <sphereGeometry args={[MOON_RADIUS, 64, 64]} />
-      <meshStandardMaterial
-        map={moonMap}
-        normalMap={normalMap}
-        normalScale={[MOON_BUMPINESS, MOON_BUMPINESS]}
-      />
-    </mesh>
-  );
-}
-
 function SpaceBackground() {
   const space = useTexture(BACKGROUND_TEXTURE);
   const { scene } = useThree();
@@ -315,7 +279,7 @@ export default function CosmosIntro({ progressRef, reducedMotion, onReady }) {
     <>
       <SpaceBackground />
       <ambientLight intensity={ambient} />
-      {/* Key light from the upper right, so the moon and torus keep their shape. */}
+      {/* Key light from the upper right, so the planet and torus keep their shape. */}
       <directionalLight position={[40, 30, 50]} intensity={2.6} />
       <pointLight position={[5, 5, 5]} intensity={60} />
 
@@ -324,7 +288,7 @@ export default function CosmosIntro({ progressRef, reducedMotion, onReady }) {
       <LogoBox smoothRef={smoothRef} motion={motion} />
       <Torus motion={motion} />
       <Stars />
-      <Moon motion={motion} />
+      <GrassPlanet motion={motion} />
     </>
   );
 }

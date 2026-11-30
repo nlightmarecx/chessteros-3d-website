@@ -5,7 +5,7 @@ web app later; this repo does not cover it.)
 
 The site opens zoomed in on a logo. As you scroll, the camera pulls
 back: the logo turns out to be printed on a cube, the cube floats in space inside
-a slowly turning ring, and finally a moon comes into view. At the end, a link
+a slowly turning ring, and finally a small grassy planet with a single rose comes into view. At the end, a link
 leads on to the 3D island.
 
 Built with React 18, [react-three-fiber](https://github.com/pmndrs/react-three-fiber),
@@ -25,8 +25,9 @@ This project is built on the work of others. Thank you to both authors.
 - **[fireship-io/threejs-scroll-animation-demo](https://github.com/fireship-io/threejs-scroll-animation-demo)**
   by Jeff Delaney ([Fireship](https://www.youtube.com/@Fireship) tutorial). The
   scroll-driven idea (a textured cube, a torus, 200 stars, a space background
-  and a moon) comes from this demo, rebuilt here in react-three-fiber.
-  `public/moon.jpg` and `public/normal.jpg` are his files.
+  and a moon) comes from this demo, rebuilt here in react-three-fiber. No
+  files from the demo are used any more: the moon became our own grassy
+  planet, built in code.
 - **Icons:** the social icons come from [react-icons](https://react-icons.github.io/react-icons/)
   (MIT). They are [Font Awesome Free](https://fontawesome.com/license/free)
   icons, licensed CC BY 4.0.
@@ -44,7 +45,8 @@ replace the borrowed assets or get the authors' permission.
 | Path                         | What it is                                                        |
 | ---------------------------- | ----------------------------------------------------------------- |
 | `src/pages/Cosmos.jsx`       | The landing page (`/`): overlay, scroll track, "who are you" gate |
-| `src/scenes/CosmosIntro.jsx` | The 3D scene: logo box, torus, stars, moon, camera path           |
+| `src/scenes/CosmosIntro.jsx` | The 3D scene: logo box, torus, stars, camera path                 |
+| `src/scenes/GrassPlanet.jsx` | The grassy planet: grass blades with wind, and the rose           |
 | `src/scenes/cosmosConfig.js` | **All the tunable settings** for the scene (see below)            |
 | `src/constants/social.js`    | Social media links on the landing page                            |
 | `src/constants/index.js`     | Content of the About and Projects pages                           |
@@ -59,9 +61,12 @@ Open `src/scenes/cosmosConfig.js`. Every setting has a comment. The most useful:
 | `TORUS_SPIN_SPEED`    | How fast the torus tumbles, per axis (radians per second) |
 | `TORUS_COLOR`         | Torus colour (start: deep blue-grey `#2b3445`)            |
 | `CUBE_SPIN_SPEED`     | How fast the logo box spins once you scroll               |
-| `MOON_POSITION`       | Where the moon is: `[x, y, z]`, negative x = left         |
-| `MOON_RADIUS`         | Moon size                                                 |
-| `MOON_SPIN_SPEED`     | Moon rotation                                             |
+| `PLANET_POSITION`     | Where the planet is: `[x, y, z]`, negative x = left       |
+| `PLANET_RADIUS`       | Planet size                                               |
+| `PLANET_SPIN_SPEED`   | Planet rotation (around the rose)                         |
+| `GRASS_COUNT`         | Number of grass blades (`GRASS_COUNT_LOW` on phones)      |
+| `GRASS_COLOR_ROOT`    | Grass colour at the bottom; `GRASS_COLOR_TIP` at the tip  |
+| `ROSE_COLOR`          | Colour of the rose                                        |
 | `BACKGROUND_DARKNESS` | 0 = bright space, 1 = black                               |
 | `SCROLL_PAGES`        | Page length in screens: more = slower trip                |
 | `CAMERA_KEYFRAMES`    | Where the camera is at each point of the scroll           |
@@ -73,14 +78,14 @@ Save the file while `npm run dev` is running and the browser updates by itself.
 Scroll progress (0 to 1) moves the camera along `CAMERA_KEYFRAMES`, eased and
 damped so it feels smooth in both directions:
 
-| Progress    | What you see                                                |
-| ----------- | ----------------------------------------------------------- |
-| 0           | The logo picture fills the screen, like a flat image        |
-| 0 to 0.12   | The camera pulls back; the box's edges appear               |
-| 0.12 to 0.4 | Space, stars and the torus come into view                   |
-| 0.4 to 0.62 | The camera travels far out into space                       |
-| 0.62 to 1   | It turns toward the moon: moon big on the left, torus small |
-| 1           | "Type who you are to continue to the island"                |
+| Progress    | What you see                                                    |
+| ----------- | --------------------------------------------------------------- |
+| 0           | The logo picture fills the screen, like a flat image            |
+| 0 to 0.12   | The camera pulls back; the box's edges appear                   |
+| 0.12 to 0.4 | Space, stars and the torus come into view                       |
+| 0.4 to 0.62 | The camera travels far out into space                           |
+| 0.62 to 1   | It turns toward the planet: planet big on the left, torus small |
+| 1           | "Type who you are to continue to the island"                    |
 
 The name a visitor types is kept for that browser tab only (sessionStorage) and
 shown on the island's first box. If the visitor has turned on "reduce motion"
@@ -119,9 +124,9 @@ pull request and every push to `main`.
 
 ## Roadmap
 
-1. **Cosmic zoom-out** (this step): logo, cube, space and torus, then the moon.
-2. **Little Prince planet**: replace the moon with a small planet, with the
-   Little Prince and his rose standing on it.
+1. **Cosmic zoom-out** (this step): logo, cube, space and torus, then the grassy planet.
+2. **Grassy planet** (done): a small grassy planet with a single rose, in place
+   of the moon. No prince on it for now.
 3. **Alice falling**: the camera stops zooming out and moves down, following
    Alice as she falls.
 4. **Arrive at the island**: the fall ends at the 3D island (today on `/island`).
@@ -134,5 +139,5 @@ site:
 
 - [ ] Own 3D models in place of Adrian's Sketchfab models (island, fox, bird, plane, sky)
 - [ ] Own island, about, projects and contact pages in place of Adrian's code
-- [ ] Own space, moon and normal-map textures in place of Fireship's
+- [x] Own space background and planet in place of Fireship's textures
 - [ ] Own music in place of `src/assets/sakura.mp3`, and own images in place of `src/assets/images`
