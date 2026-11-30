@@ -1,10 +1,9 @@
-# Chessteros 3D Website
+# DIYM Website
 
-A scroll-driven 3D story website for **Chessteros**, a startup that gives smart
-toys a soul. Chessteros makes toy molds so children can cast their own toys from
-plaster powder and water, and place an NFC tag inside so the toy becomes smart.
+A scroll-driven 3D story website for **DIYM**. (Chessteros will be a separate
+web app later; this repo does not cover it.)
 
-The site opens zoomed in on the Chessteros logo. As you scroll, the camera pulls
+The site opens zoomed in on a logo. As you scroll, the camera pulls
 back: the logo turns out to be printed on a cube, the cube floats in space inside
 a slowly turning ring, and finally a moon comes into view. At the end, a link
 leads on to the 3D island.
@@ -108,8 +107,8 @@ pull request and every push to `main`.
 ### Replacing borrowed work
 
 Because neither upstream repository has a license, the plan is to replace the
-borrowed code and assets with our own before this becomes the public Chessteros
-business site:
+borrowed code and assets with our own before this becomes the public DIYM
+site:
 
 - [ ] Own 3D models in place of Adrian's Sketchfab models (island, fox, bird, plane, sky)
 - [ ] Own island, about, projects and contact pages in place of Adrian's code
