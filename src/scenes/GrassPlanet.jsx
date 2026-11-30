@@ -4,8 +4,6 @@ import * as THREE from "three";
 
 import {
   CAMERA_KEYFRAMES,
-  GLASS_OPACITY_FALLBACK,
-  GLASS_TINT,
   GRASS_COLOR_ROOT,
   GRASS_COLOR_TIP,
   GRASS_COUNT,
@@ -20,12 +18,12 @@ import {
   ROSE_SCALE,
 } from "./cosmosConfig";
 
-// A small grassy planet with one rose under a glass dome, built from code
+// A small grassy planet with one rose, built from code
 // (no image assets).
 
 const UP = new THREE.Vector3(0, 1, 0);
 
-// Phones and slower machines get fewer grass blades and simpler glass.
+// Phones and slower machines get fewer grass blades.
 function isLowPowerDevice() {
   if (typeof window === "undefined") return true;
   const coarse = window.matchMedia?.("(pointer: coarse)").matches;
@@ -240,99 +238,16 @@ function Rose() {
   );
 }
 
-// A glass bell dome (cloche) over the rose: a cylinder with a rounded top and
-// an open bottom, a soft vertical highlight streak and a rim at the base.
-// `facing` is the angle around the dome's axis toward the viewer, so the
-// streak sits on the side you see.
-function GlassDome({ lowPower, facing }) {
-  const radius = ROSE_SCALE * 0.42;
-  const height = ROSE_SCALE * 1.3;
-  const { shell, streak } = useMemo(() => {
-    const profile = [];
-    const straight = height - radius;
-    for (let i = 0; i <= 8; i += 1) {
-      profile.push(new THREE.Vector2(radius, (straight * i) / 8));
-    }
-    for (let i = 1; i <= 16; i += 1) {
-      const a = (i / 16) * (Math.PI / 2);
-      profile.push(
-        new THREE.Vector2(
-          Math.max(0.001, radius * Math.cos(a)),
-          straight + radius * Math.sin(a),
-        ),
-      );
-    }
-    const streakProfile = profile
-      .filter((p) => p.y > height * 0.12 && p.y < height * 0.9)
-      .map((p) => new THREE.Vector2(p.x * 1.01, p.y));
-    return {
-      shell: new THREE.LatheGeometry(profile, 64),
-      streak: new THREE.LatheGeometry(streakProfile, 2, facing + 0.55, 0.14),
-    };
-  }, [radius, height, facing]);
-
-  return (
-    <group>
-      <mesh geometry={shell} renderOrder={2}>
-        {lowPower ? (
-          <meshStandardMaterial
-            color={GLASS_TINT}
-            transparent
-            opacity={GLASS_OPACITY_FALLBACK}
-            roughness={0.1}
-            metalness={0}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
-        ) : (
-          <meshPhysicalMaterial
-            color={GLASS_TINT}
-            transmission={1}
-            roughness={0.05}
-            thickness={0.2}
-            ior={1.5}
-            clearcoat={1}
-            specularIntensity={1}
-          />
-        )}
-      </mesh>
-      <mesh geometry={streak} renderOrder={3}>
-        <meshBasicMaterial
-          color="#ffffff"
-          transparent
-          opacity={0.35}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-      {/* Rim where the glass meets the ground. */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
-        <torusGeometry args={[radius, ROSE_SCALE * 0.012, 8, 64]} />
-        <meshStandardMaterial
-          color={GLASS_TINT}
-          transparent
-          opacity={0.6}
-          roughness={0.2}
-        />
-      </mesh>
-    </group>
-  );
-}
-
 export default function GrassPlanet({ motion }) {
   const spin = useRef();
   const lowPower = useMemo(isLowPowerDevice, []);
   const count = lowPower ? GRASS_COUNT_LOW : GRASS_COUNT;
   // Align the planet's local "up" with the rose axis. The planet spins around
-  // that axis; the rose and its glass dome stay put on top, facing the viewer.
-  const { align, facing } = useMemo(() => {
-    const q = new THREE.Quaternion().setFromUnitVectors(UP, roseAxis());
-    const end = CAMERA_KEYFRAMES[CAMERA_KEYFRAMES.length - 1].pos;
-    const view = new THREE.Vector3(...end)
-      .sub(new THREE.Vector3(...PLANET_POSITION))
-      .applyQuaternion(q.clone().invert());
-    return { align: q, facing: Math.atan2(view.x, view.z) };
-  }, []);
+  // that axis; the rose stays put on top, facing the viewer.
+  const align = useMemo(
+    () => new THREE.Quaternion().setFromUnitVectors(UP, roseAxis()),
+    [],
+  );
 
   useFrame((_, delta) => {
     spin.current.rotation.y +=
@@ -350,7 +265,6 @@ export default function GrassPlanet({ motion }) {
       </group>
       <group position={[0, PLANET_RADIUS * 0.995, 0]}>
         <Rose />
-        <GlassDome lowPower={lowPower} facing={facing} />
       </group>
     </group>
   );

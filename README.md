@@ -48,7 +48,7 @@ replace the borrowed assets or get the authors' permission.
 | ---------------------------- | ----------------------------------------------------------------- |
 | `src/pages/Cosmos.jsx`       | The landing page (`/`): overlay, scroll track, "who are you" gate |
 | `src/scenes/CosmosIntro.jsx` | The 3D scene: logo box, torus, stars, camera path                 |
-| `src/scenes/GrassPlanet.jsx` | The grassy planet: grass with wind, rose under a glass dome       |
+| `src/scenes/GrassPlanet.jsx` | The grassy planet: grass with wind, and the rose                  |
 | `src/scenes/cosmosConfig.js` | **All the tunable settings** for the scene (see below)            |
 | `src/constants/social.js`    | Social media links on the landing page                            |
 | `src/constants/index.js`     | Content of the About and Projects pages                           |
@@ -69,8 +69,7 @@ Open `src/scenes/cosmosConfig.js`. Every setting has a comment. The most useful:
 | `GRASS_COUNT`         | Number of grass blades (`GRASS_COUNT_LOW` on phones)      |
 | `GRASS_COLOR_ROOT`    | Grass colour at the bottom; `GRASS_COLOR_TIP` at the tip  |
 | `ROSE_COLOR`          | Colour of the rose                                        |
-| `ROSE_SCALE`          | Size of the rose (the glass dome is sized from it)        |
-| `GLASS_TINT`          | Tint of the glass dome                                    |
+| `ROSE_SCALE`          | Size of the rose                                          |
 | `BACKGROUND_DARKNESS` | 0 = bright space, 1 = black                               |
 | `SCROLL_PAGES`        | Page length in screens: more = slower trip                |
 | `CAMERA_KEYFRAMES`    | Where the camera is at each point of the scroll           |

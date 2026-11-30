@@ -49,15 +49,10 @@ export const GRASS_COLOR_ROOT = "#1f4d12"; // deep green at the bottom
 export const GRASS_COLOR_TIP = "#4f9a2a"; // lighter green at the tip
 export const GRASS_WIND = 1; // 0 = still, 1 = gentle breeze, 2 = windy
 
-// The rose on top of the planet, under a glass bell dome.
+// The rose on top of the planet.
 export const ROSE_COLOR = "#e0412b"; // red-orange bloom
-// Height of the rose in world units (the planet radius is 30). The glass dome
-// is sized from it: about 1.3x as tall as the rose.
+// Height of the rose in world units (the planet radius is 30).
 export const ROSE_SCALE = 9.2;
-export const GLASS_TINT = "#dbeeff"; // faint blue
-// On phones and slower computers the glass is a simple see-through shell with
-// this opacity (0 = invisible, 1 = solid) instead of real refraction.
-export const GLASS_OPACITY_FALLBACK = 0.2;
 
 // ---- Space -------------------------------------------------------------------
 export const STAR_COUNT = 200;
