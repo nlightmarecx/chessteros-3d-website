@@ -81,11 +81,11 @@ damped so it feels smooth in both directions:
 | Progress    | What you see                                                    |
 | ----------- | --------------------------------------------------------------- |
 | 0           | The logo picture fills the screen, like a flat image            |
-| 0 to 0.12   | The camera pulls back; the box's edges appear                   |
-| 0.12 to 0.4 | Space, stars and the torus come into view                       |
-| 0.4 to 0.62 | The camera travels far out into space                           |
-| 0.62 to 1   | It turns toward the planet: planet big on the left, torus small |
-| 1           | "Type who you are to continue to the island"                    |
+| 0 to 0.1    | The camera pulls back; the box's edges appear                   |
+| 0.1 to 0.3  | Space, stars and the torus come into view                       |
+| 0.3 to 0.48 | The camera travels out into space                               |
+| 0.48 to 1   | It turns toward the planet: planet big on the left, torus small |
+| 1           | "Type WHO ARE YOU" and Proceed to the island                    |
 
 The name a visitor types is kept for that browser tab only (sessionStorage) and
 shown on the island's first box. If the visitor has turned on "reduce motion"

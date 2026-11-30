@@ -37,7 +37,7 @@ export const CUBE_SPIN_SPEED = { x: 0.15, y: 0.35 };
 // [x, y, z]: negative x is left, larger z is further back along the camera path.
 // It sits to the left of the torus and comes into view in the second half of
 // the scroll, when the camera turns toward it.
-export const PLANET_POSITION = [-120, 10, 143];
+export const PLANET_POSITION = [-87, 8, 49];
 export const PLANET_RADIUS = 30;
 // Spin around the rose's axis (radians per second), so the rose stays in view.
 export const PLANET_SPIN_SPEED = 0.05;
@@ -65,7 +65,7 @@ export const BACKGROUND_DARKNESS = 0.55;
 
 // ---- Scrolling ---------------------------------------------------------------
 // How many screen-heights the page scrolls in total. More pages = slower trip.
-export const SCROLL_PAGES = 10;
+export const SCROLL_PAGES = 6;
 
 // The most scroll progress the scene follows per second (1 = the whole trip in
 // one second). Stops a fast mouse-wheel flick from whipping the camera around.
@@ -78,20 +78,20 @@ export const MAX_SCROLL_SPEED = 0.35;
 // `posNarrow` / `lookNarrow` are used instead on portrait (phone) screens.
 export const CAMERA_KEYFRAMES = [
   { at: 0, pos: "opening", look: [0, 0, 0] },
-  { at: 0.12, pos: [0, 0, 6.5], look: [0, 0, 0] }, // box edges appear
-  { at: 0.4, pos: [0, 1, 34], look: [0, 0, 0] }, // torus, stars, space
+  { at: 0.1, pos: [0, 0, 6.5], look: [0, 0, 0] }, // box edges appear
+  { at: 0.3, pos: [0, 1, 34], look: [0, 0, 0] }, // torus, stars, space
   {
-    at: 0.62,
-    pos: [0, 3, 110],
+    at: 0.48,
+    pos: [0, 3, 80],
     look: [0, 0, 0],
-    posNarrow: [0, 3, 150],
+    posNarrow: [0, 3, 110],
   }, // far out in space; the planet is still out of view, off to the left
   {
     at: 1,
-    pos: [-80, 10, 200],
-    look: [-91, 9, 101],
-    posNarrow: [-80, 10, 330],
-    lookNarrow: [-79, 9, 230],
+    pos: [-44, 8, 110],
+    look: [-56, 4, 11],
+    posNarrow: [-30, 13, 239],
+    lookNarrow: [-38, 8, 139],
   }, // close to the planet (big, left); torus and box far away, small, on the right
 ];
 
