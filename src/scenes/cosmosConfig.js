@@ -64,11 +64,11 @@ export const BACKGROUND_DARKNESS = 0.55;
 
 // ---- Scrolling ---------------------------------------------------------------
 // How many screen-heights the page scrolls in total. More pages = slower trip.
-export const SCROLL_PAGES = 6;
+export const SCROLL_PAGES = 3;
 
 // The most scroll progress the scene follows per second (1 = the whole trip in
 // one second). Stops a fast mouse-wheel flick from whipping the camera around.
-export const MAX_SCROLL_SPEED = 0.35;
+export const MAX_SCROLL_SPEED = 0.7;
 
 // Camera keyframes along the scroll (0 = top of the page, 1 = bottom).
 // `pos` is where the camera is, `look` is the point it looks at.
