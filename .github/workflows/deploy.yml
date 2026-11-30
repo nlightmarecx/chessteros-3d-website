@@ -27,9 +27,9 @@ jobs:
       - run: npm run lint
       - run: npm run build
         env:
-          # '/diym-website/' for nlightmarecx.github.io/diym-website/.
-          # Set the repo variable VITE_BASE to '/' once a custom domain is used.
-          VITE_BASE: ${{ vars.VITE_BASE || '/diym-website/' }}
+          # '/' for the custom domain doorinsideyourbrain.com. Set the repo variable
+          # VITE_BASE to '/diym-website/' to serve from nlightmarecx.github.io/diym-website/ instead.
+          VITE_BASE: ${{ vars.VITE_BASE || '/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

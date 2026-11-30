@@ -1,5 +1,7 @@
 # DIYB Website
 
+**Live site:** https://doorinsideyourbrain.com
+
 A scroll-driven 3D story website for **DIYB** (Door Inside Your Brain Studio). (Chessteros will be a separate
 web app later; this repo does not cover it.)
 
