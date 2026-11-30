@@ -20,7 +20,7 @@ export const TORUS_SPIN_SPEED = { x: 0.6, y: 0.3, z: 0.6 };
 export const CUBE_SIZE = 3;
 // The picture on every face, file in website/public/. It covers the whole
 // face; a non-square picture is cropped to its centre square, never stretched.
-export const CUBE_ART = "/cube-face.png";
+export const CUBE_ART = `${import.meta.env.BASE_URL}cube-face.jpg`;
 // The colour around the picture's edges. The page starts in this colour and
 // fades into the scene, so the opening has no jump.
 export const CUBE_EDGE_COLOR = "#000000";
@@ -62,7 +62,7 @@ export const GLASS_OPACITY_FALLBACK = 0.2;
 // ---- Space -------------------------------------------------------------------
 export const STAR_COUNT = 200;
 export const STAR_SPREAD = 220; // stars are scattered inside a cube this wide
-export const BACKGROUND_TEXTURE = "/space-background.jpg";
+export const BACKGROUND_TEXTURE = `${import.meta.env.BASE_URL}space-background.jpg`;
 // 0 = background at full brightness, 1 = completely black.
 // Also dims the ambient light; the key light stays so the planet and torus read.
 export const BACKGROUND_DARKNESS = 0.55;
@@ -109,7 +109,7 @@ export const REDUCED_MOTION_FACTOR = 0.15;
 export const GATE_PLACEHOLDERS = [
   "Non-Profit Organization",
   "Government Agency",
-  "NGO",
+  "Non-Government Organization",
   "Company",
   "...",
 ];

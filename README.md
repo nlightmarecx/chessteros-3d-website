@@ -31,7 +31,7 @@ This project is built on the work of others. Thank you to both authors.
 - **Icons:** the social icons come from [react-icons](https://react-icons.github.io/react-icons/)
   (MIT). They are [Font Awesome Free](https://fontawesome.com/license/free)
   icons, licensed CC BY 4.0.
-- **Own assets:** `public/cube-face.png` (the DIYB "Door Inside Your Brain"
+- **Own assets:** `public/cube-face.jpg` (the DIYB "Door Inside Your Brain"
   artwork) and `public/space-background.jpg` (generated with Google Gemini) are
   DIYB's own.
 
