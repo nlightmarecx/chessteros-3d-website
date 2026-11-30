@@ -27,9 +27,10 @@ const ICONS = {
   linkedin: FaLinkedinIn,
 };
 
-// The overlay (wordmark, links, icons, scroll hint) fades out after this much
-// of the scroll.
+// The menu (wordmark, links) and the social icons are shown at the start of
+// the scroll, hidden in the middle of the journey, and shown again at the end.
 const OVERLAY_FADE_AT = 0.15;
+const OVERLAY_RETURN_AT = 0.9;
 
 function usePrefersReducedMotion() {
   const query = "(prefers-reduced-motion: reduce)";
@@ -216,7 +217,7 @@ const Cosmos = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       progressRef.current = Math.min(1, Math.max(0, p));
-      setOverlayVisible(p < OVERLAY_FADE_AT);
+      setOverlayVisible(p < OVERLAY_FADE_AT || p > OVERLAY_RETURN_AT);
       setAtStart(p < 0.02);
     };
     onScroll();
