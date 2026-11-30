@@ -1,0 +1,76 @@
+// =============================================================================
+//  COSMOS SETTINGS: tweak the landing page's 3D scene here.
+//  Save the file and the browser updates by itself (while `npm run dev` runs).
+//
+//  Units: positions are in world units (the box is 3 units wide).
+//  Speeds are in radians per second (6.28 = one full turn per second).
+// =============================================================================
+
+// ---- Torus (the big ring around the box) ------------------------------------
+export const TORUS_COLOR = "#2b3445"; // deep blue-grey
+export const TORUS_ROUGHNESS = 0.8; // 0 = glossy, 1 = fully matte
+export const TORUS_METALNESS = 0.2; // 0 = plastic, 1 = metal
+export const TORUS_RADIUS = 10; // distance from the centre to the middle of the tube
+export const TORUS_TUBE = 2.4; // thickness of the tube
+// How fast the torus tumbles around each axis. Bigger = faster; 0 = no spin
+// around that axis; a negative number spins the other way.
+export const TORUS_SPIN_SPEED = { x: 0.6, y: 0.3, z: 0.6 };
+
+// ---- Box with the logo -------------------------------------------------------
+export const CUBE_SIZE = 3;
+export const CUBE_TEXTURE = "/cube-face.png"; // file in website/public/
+// Width ÷ height of the picture inside the square face (the rest is black
+// letterbox). Used so the opening shot shows the picture, not the black bars.
+export const CUBE_IMAGE_ASPECT = 1920 / 1080;
+// Idle spin once you start scrolling (the box always lands face-on at the top).
+export const CUBE_SPIN_SPEED = { x: 0.15, y: 0.35 };
+
+// ---- Moon --------------------------------------------------------------------
+// [x, y, z]: negative x is left, larger z is further back along the camera path.
+// It sits far to the left of the torus and only comes into view in the last
+// part of the scroll, when the camera turns toward it.
+export const MOON_POSITION = [-140, 5, 40];
+export const MOON_RADIUS = 45;
+export const MOON_SPIN_SPEED = { x: 0.01, y: 0.06 };
+// Strength of the moon's surface bumps (0 = smooth, 1 = full relief).
+export const MOON_BUMPINESS = 0.35;
+
+// ---- Space -------------------------------------------------------------------
+export const STAR_COUNT = 200;
+export const STAR_SPREAD = 220; // stars are scattered inside a cube this wide
+export const BACKGROUND_TEXTURE = "/space-background.jpg";
+// 0 = background at full brightness, 1 = completely black.
+// Also dims the ambient light; the key light stays so the moon and torus read.
+export const BACKGROUND_DARKNESS = 0.55;
+
+// ---- Scrolling ---------------------------------------------------------------
+// How many screen-heights the page scrolls in total. More pages = slower trip.
+export const SCROLL_PAGES = 10;
+
+// Camera keyframes along the scroll (0 = top of the page, 1 = bottom).
+// `pos` is where the camera is, `look` is the point it looks at.
+// The first keyframe's distance is worked out automatically, so the logo
+// fills the screen on every screen size.
+// `posNarrow` / `lookNarrow` are used instead on portrait (phone) screens.
+export const CAMERA_KEYFRAMES = [
+  { at: 0, pos: "opening", look: [0, 0, 0] },
+  { at: 0.12, pos: [0, 0, 6.5], look: [0, 0, 0] }, // box edges appear
+  { at: 0.4, pos: [0, 1, 34], look: [0, 0, 0] }, // torus, stars, space
+  {
+    at: 0.62,
+    pos: [0, 3, 110],
+    look: [0, 0, 0],
+    posNarrow: [0, 3, 150],
+  }, // far out in space; the moon is still out of view, off to the left
+  {
+    at: 1,
+    pos: [-40, 8, 120],
+    look: [-68, 3, 24],
+    posNarrow: [-40, 8, 260],
+    lookNarrow: [-54, 6, 161],
+  }, // turned toward the moon: moon big on the left, torus and box small on the right
+];
+
+// When "reduce motion" is on in the visitor's system settings, all idle spins
+// are multiplied by this.
+export const REDUCED_MOTION_FACTOR = 0.15;

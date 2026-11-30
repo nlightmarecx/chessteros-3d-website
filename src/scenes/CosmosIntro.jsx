@@ -3,51 +3,68 @@ import { useTexture } from "@react-three/drei";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-// Scene layout, in world units. The logo cube sits at the origin.
-const CUBE_SIZE = 3;
-const MOON_POSITION = [-42, 4, 22];
-const STAR_COUNT = 200;
+import {
+  BACKGROUND_DARKNESS,
+  BACKGROUND_TEXTURE,
+  CAMERA_KEYFRAMES,
+  CUBE_IMAGE_ASPECT,
+  CUBE_SIZE,
+  CUBE_SPIN_SPEED,
+  CUBE_TEXTURE,
+  MOON_BUMPINESS,
+  MOON_POSITION,
+  MOON_RADIUS,
+  MOON_SPIN_SPEED,
+  REDUCED_MOTION_FACTOR,
+  STAR_COUNT,
+  STAR_SPREAD,
+  TORUS_COLOR,
+  TORUS_METALNESS,
+  TORUS_RADIUS,
+  TORUS_ROUGHNESS,
+  TORUS_SPIN_SPEED,
+  TORUS_TUBE,
+} from "./cosmosConfig";
 
-// Where the camera is (and what it looks at) at key scroll positions.
-// Between keyframes the values are eased, so each phase starts and ends gently.
-//   0.0  the logo face fills the screen
-//   0.3  the cube's edges are visible
-//   0.7  stars, space and the torus are visible
-//   1.0  the camera has turned to reveal the moon
-const FINAL_LOOK = [-21, 2, 11]; // between the cube and the moon
-const KEYFRAMES = [
-  { at: 0, pos: [0, 0, 1.95], look: [0, 0, 0] },
-  { at: 0.3, pos: [0, 0, 9], look: [0, 0, 0] },
-  { at: 0.7, pos: [0, 1, 32], look: [0, 0, 0] },
-  { at: 1, pos: [22, 7, 72], look: FINAL_LOOK },
-];
-// On portrait screens the view is narrow, so the last shot pulls back further
-// to keep both the cube and the moon in frame.
-const FINAL_POS_NARROW = [30, 10, 110];
+// All tunable numbers live in ./cosmosConfig.js. This file is the machinery.
 
-// Distance from the cube face at which the face just covers the whole screen
-// (fov 75): close enough that no edge shows, far enough to show the logo.
-const FOV_FACTOR = 2 * Math.tan(THREE.MathUtils.degToRad(75 / 2));
-const openingDistance = (aspect) =>
-  (CUBE_SIZE * 0.97) / (FOV_FACTOR * Math.max(aspect, 1));
+const FOV = 75;
+const FOV_FACTOR = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+
+// Distance from the box face for the opening shot, so the picture on the face
+// fills the screen. On portrait screens it shows the middle 60% of the picture
+// (enough for the title) instead of cropping it to a sliver.
+function openingDistance(aspect) {
+  const picW = CUBE_SIZE;
+  const picH = CUBE_SIZE / CUBE_IMAGE_ASPECT;
+  if (aspect < 1) return (picW * 0.6) / (FOV_FACTOR * aspect);
+  return 0.97 * Math.min(picW / (FOV_FACTOR * aspect), picH / FOV_FACTOR);
+}
 
 const smoothstep = (t) => t * t * (3 - 2 * t);
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const tmp = new THREE.Vector3();
+
+function keyframeValues(k, aspect) {
+  const narrow = aspect < 1;
+  const pos =
+    k.pos === "opening"
+      ? [0, 0, CUBE_SIZE / 2 + openingDistance(aspect)]
+      : (narrow && k.posNarrow) || k.pos;
+  const look = (narrow && k.lookNarrow) || k.look;
+  return [pos, look];
+}
 
 function cameraTarget(progress, aspect, outPos, outLook) {
   const p = clamp01(progress);
+  const K = CAMERA_KEYFRAMES;
   let i = 0;
-  while (i < KEYFRAMES.length - 2 && p > KEYFRAMES[i + 1].at) i += 1;
-  const a = KEYFRAMES[i];
-  const b = KEYFRAMES[i + 1];
-  const t = smoothstep(clamp01((p - a.at) / (b.at - a.at)));
-  const pick = (k) => {
-    if (k.at === 0) return [0, 0, CUBE_SIZE / 2 + openingDistance(aspect)];
-    if (k.at === 1 && aspect < 1) return FINAL_POS_NARROW;
-    return k.pos;
-  };
-  outPos.set(...pick(a)).lerp(new THREE.Vector3(...pick(b)), t);
-  outLook.set(...a.look).lerp(new THREE.Vector3(...b.look), t);
+  while (i < K.length - 2 && p > K[i + 1].at) i += 1;
+  const t = smoothstep(clamp01((p - K[i].at) / (K[i + 1].at - K[i].at)));
+  const [aPos, aLook] = keyframeValues(K[i], aspect);
+  const [bPos, bLook] = keyframeValues(K[i + 1], aspect);
+  outPos.set(...aPos).lerp(tmp.set(...bPos), t);
+  outLook.set(...aLook).lerp(tmp.set(...bLook), t);
 }
 
 function useSrgb(...textures) {
@@ -74,7 +91,7 @@ function CameraRig({ progressRef }) {
       targetLook,
     );
     // Damping: ease toward the target instead of jumping, in both directions.
-    const k = 1 - Math.exp(-delta * 5);
+    const k = 1 - Math.exp(-Math.min(delta, 0.1) * 5);
     camera.position.lerp(targetPos, k);
     look.current.lerp(targetLook, k);
     camera.lookAt(look.current);
@@ -83,46 +100,51 @@ function CameraRig({ progressRef }) {
   return null;
 }
 
-function LogoCube({ progressRef, reducedMotion }) {
-  const logo = useTexture("/logo.png");
-  useSrgb(logo);
+function LogoBox({ progressRef, motion }) {
+  const face = useTexture(CUBE_TEXTURE);
+  useSrgb(face);
+  const { gl } = useThree();
+  useLayoutEffect(() => {
+    face.anisotropy = gl.capabilities.getMaxAnisotropy();
+  }, [face, gl]);
   const ref = useRef();
 
   useFrame(({ clock }) => {
     const p = progressRef.current;
-    const t = reducedMotion ? 0 : clock.elapsedTime;
-    // Face-on at the start; the spin fades in as the camera pulls away, and
-    // fades out again when scrolling back up, so the logo always lands square.
-    const ramp = smoothstep(clamp01((p - 0.03) / 0.27));
-    ref.current.rotation.y = ramp * (p * 3 + t * 0.35);
-    ref.current.rotation.x = ramp * (p * 1.2 + t * 0.15);
+    const t = clock.elapsedTime * motion;
+    // Face-on at the top of the page; the spin fades in as the camera pulls
+    // away and fades out when scrolling back, so the logo always lands square.
+    const ramp = smoothstep(clamp01((p - 0.02) / 0.12));
+    ref.current.rotation.y = ramp * (p * 3 + t * CUBE_SPIN_SPEED.y);
+    ref.current.rotation.x = ramp * (p * 1.2 + t * CUBE_SPIN_SPEED.x);
   });
 
   return (
     <mesh ref={ref}>
       <boxGeometry args={[CUBE_SIZE, CUBE_SIZE, CUBE_SIZE]} />
-      <meshBasicMaterial map={logo} />
+      <meshBasicMaterial map={face} />
     </mesh>
   );
 }
 
-function Torus({ reducedMotion }) {
+function Torus({ motion }) {
   const ref = useRef();
-  const speed = reducedMotion ? 0.15 : 1;
 
-  useFrame(({ clock }, delta) => {
-    const t = clock.elapsedTime * speed;
-    // The ring stays roughly facing the camera path, so the camera always
-    // passes through its hole; it spins and tumbles gently around the cube.
-    ref.current.rotation.z += delta * 0.15 * speed;
-    ref.current.rotation.x = 0.35 * Math.sin(t * 0.2);
-    ref.current.rotation.y = 0.3 * Math.sin(t * 0.13 + 1);
+  useFrame((_, delta) => {
+    const d = Math.min(delta, 0.1) * motion; // frame-rate independent
+    ref.current.rotation.x += TORUS_SPIN_SPEED.x * d;
+    ref.current.rotation.y += TORUS_SPIN_SPEED.y * d;
+    ref.current.rotation.z += TORUS_SPIN_SPEED.z * d;
   });
 
   return (
     <mesh ref={ref}>
-      <torusGeometry args={[10, 2.4, 24, 120]} />
-      <meshStandardMaterial color="#c9a25c" metalness={0.55} roughness={0.35} />
+      <torusGeometry args={[TORUS_RADIUS, TORUS_TUBE, 32, 128]} />
+      <meshStandardMaterial
+        color={TORUS_COLOR}
+        roughness={TORUS_ROUGHNESS}
+        metalness={TORUS_METALNESS}
+      />
     </mesh>
   );
 }
@@ -133,7 +155,7 @@ function Stars() {
     const out = [];
     while (out.length < STAR_COUNT) {
       const [x, y, z] = [0, 0, 0].map(() =>
-        THREE.MathUtils.randFloatSpread(160),
+        THREE.MathUtils.randFloatSpread(STAR_SPREAD),
       );
       // Keep the opening shot clear: no stars right in front of the logo.
       if (Math.abs(x) < 4 && Math.abs(y) < 4 && z > -2 && z < 14) continue;
@@ -152,50 +174,69 @@ function Stars() {
 
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, STAR_COUNT]}>
-      <sphereGeometry args={[0.25, 16, 16]} />
-      <meshStandardMaterial color="#ffffff" emissive="#555555" />
+      <sphereGeometry args={[0.25, 12, 12]} />
+      {/* Unlit, so stars stay crisp white however dark the scene is. */}
+      <meshBasicMaterial color="#ffffff" />
     </instancedMesh>
   );
 }
 
-function Moon({ reducedMotion }) {
+function Moon({ motion }) {
   const [moonMap, normalMap] = useTexture(["/moon.jpg", "/normal.jpg"]);
   useSrgb(moonMap);
   const ref = useRef();
 
   useFrame((_, delta) => {
-    const s = reducedMotion ? 0.2 : 1;
-    ref.current.rotation.y += delta * 0.06 * s;
-    ref.current.rotation.x += delta * 0.01 * s;
+    const d = Math.min(delta, 0.1) * motion;
+    ref.current.rotation.x += MOON_SPIN_SPEED.x * d;
+    ref.current.rotation.y += MOON_SPIN_SPEED.y * d;
   });
 
   return (
     <mesh ref={ref} position={MOON_POSITION}>
-      <sphereGeometry args={[9, 64, 64]} />
-      <meshStandardMaterial map={moonMap} normalMap={normalMap} />
+      <sphereGeometry args={[MOON_RADIUS, 64, 64]} />
+      <meshStandardMaterial
+        map={moonMap}
+        normalMap={normalMap}
+        normalScale={[MOON_BUMPINESS, MOON_BUMPINESS]}
+      />
     </mesh>
   );
 }
 
 function SpaceBackground() {
-  const space = useTexture("/space.jpg");
-  useSrgb(space);
-  return <primitive object={space} attach="background" />;
+  const space = useTexture(BACKGROUND_TEXTURE);
+  const { scene } = useThree();
+  useLayoutEffect(() => {
+    // The image is a 360° panorama, so wrap it around the whole scene.
+    space.mapping = THREE.EquirectangularReflectionMapping;
+    space.colorSpace = THREE.SRGBColorSpace;
+    space.needsUpdate = true;
+    scene.background = space;
+    scene.backgroundIntensity = 1 - BACKGROUND_DARKNESS;
+    return () => {
+      scene.background = null;
+    };
+  }, [space, scene]);
+  return null;
 }
 
 export default function CosmosIntro({ progressRef, reducedMotion }) {
+  const motion = reducedMotion ? REDUCED_MOTION_FACTOR : 1;
+  const ambient = 0.7 * (1 - BACKGROUND_DARKNESS);
   return (
     <>
       <SpaceBackground />
-      <ambientLight intensity={0.6} />
-      <pointLight position={[5, 5, 5]} intensity={120} />
-      <directionalLight position={[30, 20, 40]} intensity={2.2} />
+      <ambientLight intensity={ambient} />
+      {/* Key light from the upper right, so the moon and torus keep their shape. */}
+      <directionalLight position={[40, 30, 50]} intensity={2.6} />
+      <pointLight position={[5, 5, 5]} intensity={60} />
 
       <CameraRig progressRef={progressRef} />
-      <LogoCube progressRef={progressRef} reducedMotion={reducedMotion} />
-      <Torus reducedMotion={reducedMotion} />
+      <LogoBox progressRef={progressRef} motion={motion} />
+      <Torus motion={motion} />
       <Stars />
-      <Moon reducedMotion={reducedMotion} />
+      <Moon motion={motion} />
     </>
   );
 }
