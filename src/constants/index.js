@@ -1,228 +1,176 @@
-import { meta, shopify, starbucks, tesla } from "../assets/images";
-import {
-    car,
-    contact,
-    css,
-    estate,
-    express,
-    git,
-    github,
-    html,
-    javascript,
-    linkedin,
-    mongodb,
-    motion,
-    mui,
-    nextjs,
-    nodejs,
-    pricewise,
-    react,
-    redux,
-    sass,
-    snapgram,
-    summiz,
-    tailwindcss,
-    threads,
-    typescript
-} from "../assets/icons";
+import { contact, github, linkedin } from "../assets/icons";
 
-export const skills = [
-    {
-        imageUrl: css,
-        name: "CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: express,
-        name: "Express",
-        type: "Backend",
-    },
-    {
-        imageUrl: git,
-        name: "Git",
-        type: "Version Control",
-    },
-    {
-        imageUrl: github,
-        name: "GitHub",
-        type: "Version Control",
-    },
-    {
-        imageUrl: html,
-        name: "HTML",
-        type: "Frontend",
-    },
-    {
-        imageUrl: javascript,
-        name: "JavaScript",
-        type: "Frontend",
-    },
-    {
-        imageUrl: mongodb,
-        name: "MongoDB",
-        type: "Database",
-    },
-    {
-        imageUrl: motion,
-        name: "Motion",
-        type: "Animation",
-    },
-    {
-        imageUrl: mui,
-        name: "Material-UI",
-        type: "Frontend",
-    },
-    {
-        imageUrl: nextjs,
-        name: "Next.js",
-        type: "Frontend",
-    },
-    {
-        imageUrl: nodejs,
-        name: "Node.js",
-        type: "Backend",
-    },
-    {
-        imageUrl: react,
-        name: "React",
-        type: "Frontend",
-    },
-    {
-        imageUrl: redux,
-        name: "Redux",
-        type: "State Management",
-    },
-    {
-        imageUrl: sass,
-        name: "Sass",
-        type: "Frontend",
-    },
-    {
-        imageUrl: tailwindcss,
-        name: "Tailwind CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: typescript,
-        name: "TypeScript",
-        type: "Frontend",
-    }
+// Content for the About and Projects pages, from Luka Bagdavadze's
+// capability CV (2025). No phone number or personal email on purpose.
+
+export const GITHUB_URL = "https://github.com/nlightmarecx";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/luka-bagdavadze/";
+
+export const skillGroups = [
+  {
+    title: "3D & Hardware",
+    items: [
+      "Fusion 360",
+      "Blender sculpting and modeling",
+      "KiCad PCB design",
+      "3D printing",
+    ],
+  },
+  {
+    title: "Web",
+    items: [
+      "JavaScript (ES6+)",
+      "HTML",
+      "CSS",
+      "React",
+      "three.js",
+      "Node.js / npm",
+      "Git / GitHub",
+      "REST APIs",
+      "MongoDB",
+      "Netlify",
+    ],
+  },
+  {
+    title: "Making",
+    items: [
+      "Silicone mold-making",
+      "Plaster casting",
+      "Epoxy resin",
+      "Polyurethane resin",
+      "Polyester resin & marble powder",
+      "NFC integration",
+    ],
+  },
+  {
+    title: "Writing & Strategy",
+    items: [
+      "Technical proposals for US government procurement (SAM.gov, GSA MAS)",
+      "M&A materials",
+      "UI/UX document design",
+    ],
+  },
 ];
 
+// Newest first.
 export const experiences = [
-    {
-        title: "React.js Developer",
-        company_name: "Starbucks",
-        icon: starbucks,
-        iconBg: "#accbe1",
-        date: "March 2020 - April 2021",
-        points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
-        ],
-    },
-    {
-        title: "React Native Developer",
-        company_name: "Tesla",
-        icon: tesla,
-        iconBg: "#fbc3bc",
-        date: "Jan 2021 - Feb 2022",
-        points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
-        ],
-    },
-    {
-        title: "Web Developer",
-        company_name: "Shopify",
-        icon: shopify,
-        iconBg: "#b7e4c7",
-        date: "Jan 2022 - Jan 2023",
-        points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
-        ],
-    },
-    {
-        title: "Full stack Developer",
-        company_name: "Meta",
-        icon: meta,
-        iconBg: "#a2d2ff",
-        date: "Jan 2023 - Present",
-        points: [
-            "Developing and maintaining web applications using React.js and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing responsive design and ensuring cross-browser compatibility.",
-            "Participating in code reviews and providing constructive feedback to other developers.",
-        ],
-    },
+  {
+    title: "Casting workshops for children",
+    company_name: "School LILE · Board Games Guild, Tbilisi",
+    iconBg: "#e6c88f",
+    date: "2025",
+    points: [
+      "Designed and ran hands-on chess-mold casting workshops, supplying custom molds and supervising team-based production.",
+      "School LILE, Tbilisi (April 2025, grades 2–4) and the Board Games Guild (June 2025, grades 5–6).",
+    ],
+  },
+  {
+    title: "GovCon proposals and M&A",
+    company_name: "GSA MAS · veteran-owned GovCon business",
+    iconBg: "#accbe1",
+    date: "2025",
+    points: [
+      "Researched and wrote an educational-game proposal for GSA MAS under SIN 339930 (Doll, Toy, and Game Manufacturing).",
+      "Created M&A materials for a veteran-owned GovCon business: buyer personas, investor teaser and confidential information memorandum (CIM).",
+    ],
+  },
+  {
+    title: "European Solidarity Corps volunteer",
+    company_name: "Poland · Sweden · Belgium",
+    iconBg: "#b7e4c7",
+    date: "2024",
+    points: [
+      "Krakow (NAUSIKA Foundation): educational board games, D&D scenarios and LARP on climate and social impact.",
+      "Uddevalla, Sweden: built hobbit houses and viking halls, and helped host the GIMLE LARP festival for 250+ people.",
+      "Rixensart, Belgium (Fedasil): workshops and games for children at an asylum seekers centre.",
+    ],
+  },
+  {
+    title: "Chessteros Club",
+    company_name: "Social Impact Award Georgia",
+    iconBg: "#fbc3bc",
+    date: "2023",
+    points: [
+      "Four-player chess education with clans and houses, where children level up and upgrade their own pieces.",
+      "Hand-cast chess pieces with embedded NFC tags that open each piece's digital profile.",
+    ],
+  },
+  {
+    title: "English teacher",
+    company_name: "Engoo.com",
+    iconBg: "#a2d2ff",
+    date: "2022–2023",
+    points: [
+      "1-on-1 online lessons for students from Japan and across Asia.",
+      "Rated 4.96/5 from 200+ student reviews.",
+    ],
+  },
+  {
+    title: "AIESEC volunteer",
+    company_name: "Istanbul · Vilnius",
+    iconBg: "#d8c4f0",
+    date: "2022",
+    points: [
+      "Istanbul: taught public speaking, sales and pitching in English.",
+      "Vilnius: volunteered at a Montessori forest kindergarten.",
+    ],
+  },
+  {
+    title: "Technical proposals for US government procurement",
+    company_name: "SAM.gov",
+    iconBg: "#c9d6df",
+    date: "2021–2022",
+    points: [
+      "Research, content, document design and capture management for proposals across accessibility, design, marketing and web development.",
+    ],
+  },
 ];
 
+export const education = {
+  degree: "BA in Social Sciences (International Relations)",
+  certifications:
+    "Google (Agile Project Management, UX Design), Johns Hopkins and Harvard (neuroscience), freeCodeCamp, The Odin Project",
+  languages: "Georgian (native), English, Russian, Japanese (basic)",
+  funFacts: [
+    "Aikido brown belt",
+    "2nd place at the 2017 Tbilisi Boxing Championship",
+  ],
+};
+
+// Used by the footer.
 export const socialLinks = [
-    {
-        name: 'Contact',
-        iconUrl: contact,
-        link: '/contact',
-    },
-    {
-        name: 'GitHub',
-        iconUrl: github,
-        link: 'https://github.com/YourGitHubUsername',
-    },
-    {
-        name: 'LinkedIn',
-        iconUrl: linkedin,
-        link: 'https://www.linkedin.com/in/YourLinkedInUsername',
-    }
+  { name: "Contact", iconUrl: contact, link: "/contact" },
+  { name: "GitHub", iconUrl: github, link: GITHUB_URL },
+  { name: "LinkedIn", iconUrl: linkedin, link: LINKEDIN_URL },
 ];
 
 export const projects = [
-    {
-        iconUrl: pricewise,
-        theme: 'btn-back-red',
-        name: 'Amazon Price Tracker',
-        description: 'Developed a web application that tracks and notifies users of price changes for products on Amazon, helping users find the best deals.',
-        link: 'https://github.com/adrianhajdin/pricewise',
-    },
-    {
-        iconUrl: threads,
-        theme: 'btn-back-green',
-        name: 'Full Stack Threads Clone',
-        description: 'Created a full-stack replica of the popular discussion platform "Threads," enabling users to post and engage in threaded conversations.',
-        link: 'https://github.com/adrianhajdin/threads',
-    },
-    {
-        iconUrl: car,
-        theme: 'btn-back-blue',
-        name: 'Car Finding App',
-        description: 'Designed and built a mobile app for finding and comparing cars on the market, streamlining the car-buying process.',
-        link: 'https://github.com/adrianhajdin/project_next13_car_showcase',
-    },
-    {
-        iconUrl: snapgram,
-        theme: 'btn-back-pink',
-        name: 'Full Stack Instagram Clone',
-        description: 'Built a complete clone of Instagram, allowing users to share photos and connect with friends in a familiar social media environment.',
-        link: 'https://github.com/adrianhajdin/social_media_app',
-    },
-    {
-        iconUrl: estate,
-        theme: 'btn-back-black',
-        name: 'Real-Estate Application',
-        description: 'Developed a web application for real estate listings, facilitating property searches and connecting buyers with sellers.',
-        link: 'https://github.com/adrianhajdin/projects_realestate',
-    },
-    {
-        iconUrl: summiz,
-        theme: 'btn-back-yellow',
-        name: 'AI Summarizer Application',
-        description: 'App that leverages AI to automatically generate concise & informative summaries from lengthy text content, or blogs.',
-        link: 'https://github.com/adrianhajdin/project_ai_summarizer',
-    }
+  {
+    theme: "btn-back-red",
+    name: "WineHead talking souvenirs",
+    description:
+      "NFC figurines that sing Georgian folk songs, say toasts and store memories from a trip.",
+    link: LINKEDIN_URL,
+  },
+  {
+    theme: "btn-back-green",
+    name: "Motion CV",
+    description:
+      "NFC rings and hand-cast chess pieces that open my resume with a tap of a phone.",
+    link: LINKEDIN_URL,
+  },
+  {
+    theme: "btn-back-blue",
+    name: "Papermen Kingdom",
+    description:
+      "A childhood world of hand-painted paper warriors, each with a name, faction, stats and skills.",
+    link: LINKEDIN_URL,
+  },
+  {
+    theme: "btn-back-yellow",
+    name: "4-player Chessteros chess",
+    description:
+      "Four-player chess for education: clans, houses and hand-cast pieces children make themselves.",
+    link: GITHUB_URL,
+  },
 ];

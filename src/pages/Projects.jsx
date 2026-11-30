@@ -27,12 +27,8 @@ const Projects = () => {
           <div className='lg:w-[400px] w-full' key={project.name}>
             <div className='block-container w-12 h-12'>
               <div className={`btn-back rounded-xl ${project.theme}`} />
-              <div className='btn-front rounded-xl flex justify-center items-center'>
-                <img
-                  src={project.iconUrl}
-                  alt='threads'
-                  className='w-1/2 h-1/2 object-contain'
-                />
+              <div className='btn-front rounded-xl flex justify-center items-center font-poppins font-semibold'>
+                {project.name.charAt(0)}
               </div>
             </div>
 
