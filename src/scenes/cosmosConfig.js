@@ -74,3 +74,15 @@ export const CAMERA_KEYFRAMES = [
 // When "reduce motion" is on in the visitor's system settings, all idle spins
 // are multiplied by this.
 export const REDUCED_MOTION_FACTOR = 0.15;
+
+// ---- "Who are you" gate at the end of the scroll -----------------------------
+// Example answers shown in the empty input, one after another with a soft fade.
+// The first one is also the only one shown when "reduce motion" is on.
+export const GATE_PLACEHOLDERS = [
+  "Non-Profit Organization",
+  "Government Agency",
+  "NGO",
+  "Company",
+  "...",
+];
+export const GATE_PLACEHOLDER_INTERVAL_MS = 2500;

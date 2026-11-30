@@ -12,7 +12,11 @@ import {
 import { Loader } from "../components";
 import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
 import CosmosIntro from "../scenes/CosmosIntro";
-import { SCROLL_PAGES } from "../scenes/cosmosConfig";
+import {
+  GATE_PLACEHOLDER_INTERVAL_MS,
+  GATE_PLACEHOLDERS,
+  SCROLL_PAGES,
+} from "../scenes/cosmosConfig";
 
 const ICONS = {
   facebook: FaFacebookF,
@@ -64,11 +68,37 @@ function SocialIcons() {
   );
 }
 
-function VisitorGate() {
+function VisitorGate({ reducedMotion }) {
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const inputRef = useRef(null);
   const formRef = useRef(null);
+  const [focused, setFocused] = useState(false);
+  const [hintIndex, setHintIndex] = useState(0);
+  const [hintVisible, setHintVisible] = useState(true);
+
+  // Cycle the example answers with a soft fade, unless the visitor is typing
+  // or prefers reduced motion.
+  const cycling = !reducedMotion && !focused && !name;
+  useEffect(() => {
+    if (!cycling || GATE_PLACEHOLDERS.length < 2) return undefined;
+    let fadeTimer;
+    const id = setInterval(() => {
+      setHintVisible(false);
+      fadeTimer = setTimeout(() => {
+        setHintIndex((i) => (i + 1) % GATE_PLACEHOLDERS.length);
+        setHintVisible(true);
+      }, 500);
+    }, GATE_PLACEHOLDER_INTERVAL_MS);
+    return () => {
+      clearInterval(id);
+      clearTimeout(fadeTimer);
+      setHintVisible(true);
+    };
+  }, [cycling]);
+  useEffect(() => {
+    if (reducedMotion) setHintIndex(0);
+  }, [reducedMotion]);
 
   // Focus the input once the prompt has scrolled into view.
   useEffect(() => {
@@ -106,42 +136,59 @@ function VisitorGate() {
       onSubmit={submit}
       className="pointer-events-auto mx-auto flex w-full max-w-md flex-col items-center gap-4 text-center"
     >
-      <label
-        htmlFor="visitor-name"
+      <p
         className="text-lg font-medium text-white/90 sm:text-xl"
+        aria-hidden="true"
       >
-        Type who you are to continue to the island
+        Type WHO ARE YOU
+      </p>
+      <label htmlFor="visitor-name" className="sr-only">
+        Who are you?
       </label>
       <div className="flex w-full items-stretch gap-2">
-        <input
-          ref={inputRef}
-          id="visitor-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onFocus={(e) =>
-            // Keep the field above the phone keyboard.
-            setTimeout(
-              () =>
-                e.target.scrollIntoView({
-                  block: "center",
-                  behavior: "smooth",
-                }),
-              300,
-            )
-          }
-          maxLength={40}
-          placeholder="a curious traveler..."
-          autoComplete="off"
-          enterKeyHint="go"
-          className="min-h-[44px] flex-1 rounded-full border border-white/25 bg-black/50 px-5 text-base text-white placeholder:text-white/40 backdrop-blur-sm focus:border-white/60 focus:outline-none"
-        />
+        <div className="relative flex flex-1">
+          <input
+            ref={inputRef}
+            id="visitor-name"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onFocus={(e) =>
+              // Keep the field above the phone keyboard.
+              setTimeout(
+                () =>
+                  e.target.scrollIntoView({
+                    block: "center",
+                    behavior: "smooth",
+                  }),
+                300,
+              )
+            }
+            maxLength={40}
+            placeholder={GATE_PLACEHOLDERS[0]}
+            autoComplete="off"
+            enterKeyHint="go"
+            className="min-h-[44px] w-full rounded-full border border-white/25 bg-black/50 px-5 text-base text-white placeholder:text-transparent backdrop-blur-sm focus:border-white/60 focus:outline-none"
+            onFocusCapture={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+          />
+          {/* Visible, fading placeholder (the real one above is for screen readers). */}
+          {!name && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-5 flex items-center text-base text-white/40 transition-opacity duration-500"
+              style={{ opacity: hintVisible ? 1 : 0 }}
+            >
+              {GATE_PLACEHOLDERS[hintIndex]}
+            </span>
+          )}
+        </div>
         <button
           type="submit"
           className="min-h-[44px] min-w-[44px] whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-5 text-base font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40"
           disabled={!name.trim()}
         >
-          Enter →
+          Proceed →
         </button>
       </div>
     </form>
@@ -242,7 +289,7 @@ const Cosmos = () => {
         style={{ height: `${SCROLL_PAGES * 100}vh` }}
       >
         <section className="absolute inset-x-0 bottom-0 flex h-screen items-end justify-center px-5 pb-[22vh]">
-          <VisitorGate />
+          <VisitorGate reducedMotion={reducedMotion} />
         </section>
       </div>
     </div>
