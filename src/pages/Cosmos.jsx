@@ -22,6 +22,16 @@ const OVERLAY_RETURN_AT = 0.9;
 const PLANET_TEXT_FROM = 0.68;
 const PLANET_TEXT_TO = 0.88;
 
+// Gradient-filled text (the gradient shows through the letters).
+const gradientText = (gradient) => ({
+  backgroundImage: gradient,
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+  WebkitBoxDecorationBreak: "clone",
+  boxDecorationBreak: "clone",
+});
+
 function usePrefersReducedMotion() {
   const query = "(prefers-reduced-motion: reduce)";
   const [reduced, setReduced] = useState(
@@ -253,7 +263,7 @@ const Cosmos = () => {
           button takes clicks; the rest lets the pointer through. */}
       <div
         ref={planetTextRef}
-        className="pointer-events-none fixed left-[6vw] right-[6vw] top-[11vh] z-10 sm:right-auto sm:top-[13vh]"
+        className="pointer-events-none fixed left-[6vw] right-[6vw] top-[14vh] z-10 sm:right-auto sm:top-[24vh]"
         style={{ opacity: 0 }}
       >
         <p
@@ -263,18 +273,25 @@ const Cosmos = () => {
           Expand Your World
         </p>
         <h2
-          className="mt-3 max-w-[16ch] font-display font-extrabold leading-[1.05]"
+          className="mt-3 max-w-[22ch] font-display font-extrabold leading-[1.1]"
           style={{
-            fontSize: "clamp(1.9rem, 4.1vw, 4.2rem)",
-            backgroundImage: "linear-gradient(90deg, #5ad1e6, #8fe388)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
+            fontSize: "clamp(1.45rem, 2.7vw, 2.8rem)",
             filter:
               "drop-shadow(0 3px 10px rgba(0,0,0,0.65)) drop-shadow(0 1px 2px rgba(0,0,0,0.7))",
           }}
         >
-          Create Your Own Designs, Silicone Molds, and Your Own Production Line
+          <span
+            style={gradientText("linear-gradient(90deg, #5ad1e6, #8fe388)")}
+          >
+            Commission Designs, Molds, and Create your own
+          </span>{" "}
+          <span
+            style={gradientText(
+              "linear-gradient(90deg, #ff6a4d, #e0412b, #a8231a)",
+            )}
+          >
+            Production Line
+          </span>
         </h2>
         <div ref={planetCtaRef} className="pointer-events-none mt-6">
           <CTAGroup>
@@ -294,7 +311,17 @@ const Cosmos = () => {
         }`}
         aria-hidden={!introVisible}
       >
-        <CTA tone="dark" />
+        <CTA
+          tone="dark"
+          text=""
+          buttonLabel={
+            <>
+              <strong className="font-bold">Smart</strong> &amp;{" "}
+              <strong className="font-bold">Beautiful</strong> →
+            </>
+          }
+          hoverLabel="Contact us"
+        />
       </div>
 
       {/* Minimal overlay on top of the scene. */}

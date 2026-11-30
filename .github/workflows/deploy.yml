@@ -31,7 +31,7 @@ jobs:
           # VITE_BASE to '/diym-website/' to serve from nlightmarecx.github.io/diym-website/ instead.
           VITE_BASE: ${{ vars.VITE_BASE || '/' }}
           # Web3Forms access key for the contact form (public by design).
-          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY || '10d80dd1-26c4-4500-999f-ab1d57105cfc' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
