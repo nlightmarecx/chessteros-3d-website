@@ -104,3 +104,14 @@ pull request and every push to `main`.
 3. **Alice falling**: the camera stops zooming out and moves down, following
    Alice as she falls.
 4. **Arrive at the island**: the fall ends at the 3D island (today on `/island`).
+
+### Replacing borrowed work
+
+Because neither upstream repository has a license, the plan is to replace the
+borrowed code and assets with our own before this becomes the public Chessteros
+business site:
+
+- [ ] Own 3D models in place of Adrian's Sketchfab models (island, fox, bird, plane, sky)
+- [ ] Own island, about, projects and contact pages in place of Adrian's code
+- [ ] Own space, moon and normal-map textures in place of Fireship's
+- [ ] Own music in place of `src/assets/sakura.mp3`, and own images in place of `src/assets/images`
