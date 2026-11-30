@@ -71,8 +71,8 @@ Bash) and [Node.js](https://nodejs.org) 22 or newer (24 LTS recommended; see
 `.nvmrc`).
 
 ```bash
-git clone https://github.com/nlightmarecx/chessteros-3d-website.git
-cd chessteros-3d-website
+git clone https://github.com/nlightmarecx/diym-website.git
+cd diym-website
 git config core.autocrlf false   # the repo uses LF line endings
 npm install
 npm run dev                      # open the URL it prints, usually http://localhost:5173
