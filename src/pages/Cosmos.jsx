@@ -31,6 +31,9 @@ const ICONS = {
 // the scroll, hidden in the middle of the journey, and shown again at the end.
 const OVERLAY_FADE_AT = 0.15;
 const OVERLAY_RETURN_AT = 0.9;
+// "Expand / Your / World" fades in over the planet between these two points.
+const PLANET_TEXT_FROM = 0.68;
+const PLANET_TEXT_TO = 0.88;
 
 function usePrefersReducedMotion() {
   const query = "(prefers-reduced-motion: reduce)";
@@ -180,7 +183,7 @@ function VisitorGate({ reducedMotion }) {
           {!name && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-5 flex items-center text-base text-white/40 transition-opacity duration-500"
+              className="pointer-events-none absolute inset-y-0 left-5 right-4 flex items-center overflow-hidden whitespace-nowrap text-sm text-white/40 transition-opacity duration-500 sm:text-base"
               style={{ opacity: hintVisible ? 1 : 0 }}
             >
               {GATE_PLACEHOLDERS[hintIndex]}
@@ -203,6 +206,7 @@ const Cosmos = () => {
   // Scroll progress 0..1, read every frame by the 3D scene (a ref, so
   // scrolling never re-renders React).
   const progressRef = useRef(0);
+  const planetTextRef = useRef(null);
   const [overlayVisible, setOverlayVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
   const reducedMotion = usePrefersReducedMotion();
@@ -217,6 +221,17 @@ const Cosmos = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       progressRef.current = Math.min(1, Math.max(0, p));
+      if (planetTextRef.current) {
+        const t = Math.min(
+          1,
+          Math.max(
+            0,
+            (p - PLANET_TEXT_FROM) / (PLANET_TEXT_TO - PLANET_TEXT_FROM),
+          ),
+        );
+        planetTextRef.current.style.opacity = String(t * t * (3 - 2 * t));
+        planetTextRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
+      }
       setOverlayVisible(p < OVERLAY_FADE_AT || p > OVERLAY_RETURN_AT);
       setAtStart(p < 0.02);
     };
@@ -263,6 +278,22 @@ const Cosmos = () => {
           opacity: sceneReady ? 0 : 1,
         }}
       />
+
+      {/* Big text over the planet, fading in as it comes into view. */}
+      <div
+        ref={planetTextRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[6vw] top-[12vh] z-10 font-display font-extrabold leading-[0.95] text-white sm:top-[14vh]"
+        style={{
+          opacity: 0,
+          fontSize: "clamp(2.6rem, 7vw, 7rem)",
+          textShadow: "0 4px 24px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)",
+        }}
+      >
+        <span className="block">Expand</span>
+        <span className="block">Your</span>
+        <span className="block">World</span>
+      </div>
 
       {/* Minimal overlay on top of the scene. */}
       <header
