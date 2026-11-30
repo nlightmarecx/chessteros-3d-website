@@ -9,7 +9,7 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 
-import { Loader } from "../components";
+import { CTA, Loader } from "../components";
 import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
 import CosmosIntro from "../scenes/CosmosIntro";
 import {
@@ -208,6 +208,7 @@ const Cosmos = () => {
   const progressRef = useRef(0);
   const planetTextRef = useRef(null);
   const [overlayVisible, setOverlayVisible] = useState(true);
+  const [introVisible, setIntroVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
   const reducedMotion = usePrefersReducedMotion();
   const [sceneReady, setSceneReady] = useState(false);
@@ -233,6 +234,7 @@ const Cosmos = () => {
         planetTextRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
       }
       setOverlayVisible(p < OVERLAY_FADE_AT || p > OVERLAY_RETURN_AT);
+      setIntroVisible(p < OVERLAY_FADE_AT);
       setAtStart(p < 0.02);
     };
     onScroll();
@@ -293,6 +295,19 @@ const Cosmos = () => {
         <span className="block">Expand</span>
         <span className="block">Your</span>
         <span className="block">World</span>
+      </div>
+
+      {/* Call to action under the artwork's "Your Creative Partner" line, in
+          the opening frame only. The art's text sits just below the centre of
+          the screen; how far below depends on how wide the face appears
+          (full width on landscape screens, 60% of it on portrait ones). */}
+      <div
+        className={`fixed inset-x-0 z-20 top-[calc(50vh+5.7vw+28px)] px-5 portrait:top-[calc(50vh+9.5vw+28px)] transition-opacity duration-500 ${
+          introVisible ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!introVisible}
+      >
+        <CTA tone="dark" />
       </div>
 
       {/* Minimal overlay on top of the scene. */}

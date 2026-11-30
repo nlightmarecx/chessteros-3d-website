@@ -175,7 +175,7 @@ const About = () => {
 
       <hr className="border-slate-200" />
 
-      <CTA />
+      <CTA text="Want to build something together?" className="py-16" />
     </section>
   );
 };
