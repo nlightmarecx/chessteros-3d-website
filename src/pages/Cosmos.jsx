@@ -3,6 +3,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { CTA, Loader } from "../components";
+import { CTAButton, CTAGroup } from "../components/CTA";
 import { VISITOR_NAME_KEY } from "../constants/social";
 import SocialIcons from "../components/SocialIcons";
 import CosmosIntro from "../scenes/CosmosIntro";
@@ -169,6 +170,7 @@ const Cosmos = () => {
   // scrolling never re-renders React).
   const progressRef = useRef(0);
   const planetTextRef = useRef(null);
+  const planetCtaRef = useRef(null);
   const [overlayVisible, setOverlayVisible] = useState(true);
   const [introVisible, setIntroVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
@@ -194,6 +196,10 @@ const Cosmos = () => {
         );
         planetTextRef.current.style.opacity = String(t * t * (3 - 2 * t));
         planetTextRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
+        // The button only takes clicks once the block is mostly visible.
+        if (planetCtaRef.current) {
+          planetCtaRef.current.style.pointerEvents = t > 0.6 ? "auto" : "none";
+        }
       }
       setOverlayVisible(p < OVERLAY_FADE_AT || p > OVERLAY_RETURN_AT);
       setIntroVisible(p < OVERLAY_FADE_AT);
@@ -243,20 +249,39 @@ const Cosmos = () => {
         }}
       />
 
-      {/* Big text over the planet, fading in as it comes into view. */}
+      {/* Headline over the planet, fading in as it comes into view. Only the
+          button takes clicks; the rest lets the pointer through. */}
       <div
         ref={planetTextRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-[6vw] top-[12vh] z-10 font-display font-extrabold leading-[0.95] text-white sm:top-[14vh]"
-        style={{
-          opacity: 0,
-          fontSize: "clamp(2.6rem, 7vw, 7rem)",
-          textShadow: "0 4px 24px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)",
-        }}
+        className="pointer-events-none fixed left-[6vw] right-[6vw] top-[11vh] z-10 sm:right-auto sm:top-[13vh]"
+        style={{ opacity: 0 }}
       >
-        <span className="block">Expand</span>
-        <span className="block">Your</span>
-        <span className="block">World</span>
+        <p
+          className="font-poppins text-[0.95rem] font-medium uppercase tracking-[0.25em] text-white/80 sm:text-[1.1rem]"
+          style={{ textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}
+        >
+          Expand Your World
+        </p>
+        <h2
+          className="mt-3 max-w-[16ch] font-display font-extrabold leading-[1.05]"
+          style={{
+            fontSize: "clamp(1.9rem, 4.1vw, 4.2rem)",
+            backgroundImage: "linear-gradient(90deg, #5ad1e6, #8fe388)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            filter:
+              "drop-shadow(0 3px 10px rgba(0,0,0,0.65)) drop-shadow(0 1px 2px rgba(0,0,0,0.7))",
+          }}
+        >
+          Create Your Own Designs, Silicone Molds, and Your Own Production Line
+        </h2>
+        <div ref={planetCtaRef} className="pointer-events-none mt-6">
+          <CTAGroup>
+            <CTAButton to="/projects" label="See our works →" variant="solid" />
+            <CTAButton to="/contact" label="Contact" variant="outline" />
+          </CTAGroup>
+        </div>
       </div>
 
       {/* Call to action under the artwork's "Your Creative Partner" line, in
@@ -320,7 +345,7 @@ const Cosmos = () => {
         className="pointer-events-none relative z-10"
         style={{ height: `${SCROLL_PAGES * 100}vh` }}
       >
-        <section className="absolute inset-x-0 bottom-0 flex h-screen items-end justify-center px-5 pb-[22vh]">
+        <section className="absolute inset-x-0 bottom-0 flex h-screen items-end justify-center px-5 pb-[22vh] sm:pb-[9vh]">
           <VisitorGate reducedMotion={reducedMotion} />
         </section>
       </div>
