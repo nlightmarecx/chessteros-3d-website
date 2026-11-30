@@ -1,14 +1,27 @@
 import { Link } from "react-router-dom";
 
 import { arrow } from "../assets/icons";
+import { VISITOR_NAME_KEY } from "../constants/social";
+
+// The name typed on the landing page, if any (plain text; React escapes it).
+const visitorName = () => {
+  try {
+    return window.sessionStorage.getItem(VISITOR_NAME_KEY) || "";
+  } catch {
+    return "";
+  }
+};
 
 const HomeInfo = ({ currentStage }) => {
-  if (currentStage === 1)
+  if (currentStage === 1) {
+    const name = visitorName();
     return (
       <h1 className='sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5'>
-        Welcome to the World of <span className='font-semibold mx-1 text-white'>Chessteros</span>
+        Welcome to the World of <span className='font-semibold mx-1 text-white'>DIYM</span>
+        {name && <>, <span className='font-semibold'>{name}</span></>}
       </h1>
     );
+  }
 
   if (currentStage === 2) {
     return (

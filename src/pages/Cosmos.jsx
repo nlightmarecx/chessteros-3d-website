@@ -1,9 +1,30 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTiktok,
+  FaYoutube,
+} from "react-icons/fa";
 
 import { Loader } from "../components";
+import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
 import CosmosIntro from "../scenes/CosmosIntro";
+import { SCROLL_PAGES } from "../scenes/cosmosConfig";
+
+const ICONS = {
+  facebook: FaFacebookF,
+  instagram: FaInstagram,
+  tiktok: FaTiktok,
+  youtube: FaYoutube,
+  linkedin: FaLinkedinIn,
+};
+
+// The overlay (wordmark, links, icons, scroll hint) fades out after this much
+// of the scroll.
+const OVERLAY_FADE_AT = 0.15;
 
 function usePrefersReducedMotion() {
   const query = "(prefers-reduced-motion: reduce)";
@@ -19,16 +40,119 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-const Caption = ({ children }) => (
-  <div className="mx-auto max-w-xl rounded-xl bg-black/55 px-6 py-5 text-center backdrop-blur-sm">
-    {children}
-  </div>
-);
+function SocialIcons() {
+  return (
+    <ul className="flex items-center gap-4">
+      {SOCIAL_LINKS.map(({ id, label, url }) => {
+        const Icon = ICONS[id];
+        return (
+          <li key={id}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              className="block text-white/60 transition-opacity hover:text-white focus-visible:text-white focus-visible:outline-none"
+            >
+              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function VisitorGate() {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const inputRef = useRef(null);
+  const formRef = useRef(null);
+
+  // Focus the input once the prompt has scrolled into view.
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting)
+          inputRef.current?.focus({ preventScroll: true });
+      },
+      { threshold: 0.9 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const submit = (e) => {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) {
+      inputRef.current?.focus();
+      return;
+    }
+    try {
+      window.sessionStorage.setItem(VISITOR_NAME_KEY, trimmed);
+    } catch {
+      // Storage can be blocked (private mode); the gate still works.
+    }
+    navigate("/island");
+  };
+
+  return (
+    <form
+      ref={formRef}
+      onSubmit={submit}
+      className="pointer-events-auto mx-auto flex w-full max-w-md flex-col items-center gap-4 text-center"
+    >
+      <label
+        htmlFor="visitor-name"
+        className="text-lg font-medium text-white/90 sm:text-xl"
+      >
+        Type who you are to continue to the island
+      </label>
+      <div className="flex w-full items-stretch gap-2">
+        <input
+          ref={inputRef}
+          id="visitor-name"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onFocus={(e) =>
+            // Keep the field above the phone keyboard.
+            setTimeout(
+              () =>
+                e.target.scrollIntoView({
+                  block: "center",
+                  behavior: "smooth",
+                }),
+              300,
+            )
+          }
+          maxLength={40}
+          placeholder="a curious traveler..."
+          autoComplete="off"
+          enterKeyHint="go"
+          className="min-h-[44px] flex-1 rounded-full border border-white/25 bg-black/50 px-5 text-base text-white placeholder:text-white/40 backdrop-blur-sm focus:border-white/60 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="min-h-[44px] min-w-[44px] whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-5 text-base font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40"
+          disabled={!name.trim()}
+        >
+          Enter →
+        </button>
+      </div>
+    </form>
+  );
+}
 
 const Cosmos = () => {
   // Scroll progress 0..1, read every frame by the 3D scene (a ref, so
   // scrolling never re-renders React).
   const progressRef = useRef(0);
+  const [overlayVisible, setOverlayVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -37,6 +161,7 @@ const Cosmos = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       progressRef.current = Math.min(1, Math.max(0, p));
+      setOverlayVisible(p < OVERLAY_FADE_AT);
       setAtStart(p < 0.02);
     };
     onScroll();
@@ -48,11 +173,15 @@ const Cosmos = () => {
     };
   }, []);
 
+  const fade = `transition-opacity duration-500 ${
+    overlayVisible ? "opacity-100" : "pointer-events-none opacity-0"
+  }`;
+
   return (
-    <div className="relative bg-black text-white">
+    <div className="relative bg-black font-poppins text-white">
       <div className="fixed inset-0">
         <Canvas
-          camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 1.95] }}
+          camera={{ fov: 75, near: 0.1, far: 2000, position: [0, 0, 3] }}
           dpr={[1, 2]}
         >
           <Suspense fallback={<Loader />}>
@@ -64,53 +193,57 @@ const Cosmos = () => {
         </Canvas>
       </div>
 
-      {/* Scroll track: 5 screens tall. Captions scroll past over the scene. */}
-      <div className="pointer-events-none relative z-10 font-poppins">
-        <section className="h-screen" aria-label="Chessteros logo" />
-
-        <section className="flex h-screen items-center px-6">
-          <Caption>
-            <p className="text-2xl font-semibold sm:text-3xl">
-              It starts with a mold.
-            </p>
-          </Caption>
-        </section>
-
-        <section className="flex h-screen items-center px-6">
-          <Caption>
-            <p className="text-lg leading-relaxed sm:text-xl">
-              Plaster powder, water and an NFC tag. Children cast their own
-              toys, and the toys come alive.
-            </p>
-          </Caption>
-        </section>
-
-        <section className="flex h-screen items-center px-6">
-          <Caption>
-            <p className="text-2xl font-semibold sm:text-3xl">
-              Chessteros breathes a soul into smart toys.
-            </p>
-          </Caption>
-        </section>
-
-        <section className="flex h-screen items-end justify-center px-6 pb-24">
-          <Link
-            to="/island"
-            className="pointer-events-auto rounded-full border border-[#c9a25c] bg-black/60 px-7 py-3 text-lg font-medium text-[#e6c88f] backdrop-blur-sm transition hover:bg-[#c9a25c] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c88f]"
-          >
-            Continue to the island →
+      {/* Minimal overlay on top of the scene. */}
+      <header
+        className={`fixed inset-x-0 top-0 z-20 flex items-start justify-between px-5 py-4 sm:px-8 sm:py-6 ${fade}`}
+      >
+        <Link to="/" className="leading-tight" aria-label="DIYM home">
+          <span className="block text-lg font-semibold tracking-[0.2em]">
+            DIYM
+          </span>
+          <span className="block text-[10px] uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">
+            Door Inside Your Mind Studio
+          </span>
+        </Link>
+        <nav className="flex gap-3 pt-1 text-xs text-white/70 sm:gap-4 sm:text-sm">
+          <Link to="/about" className="hover:text-white">
+            About
           </Link>
-        </section>
+          <span aria-hidden="true">·</span>
+          <Link to="/projects" className="hover:text-white">
+            Projects
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/contact" className="hover:text-white">
+            Contact
+          </Link>
+        </nav>
+      </header>
+
+      <div
+        className={`fixed bottom-5 right-5 z-20 sm:bottom-6 sm:right-8 ${fade}`}
+      >
+        <SocialIcons />
       </div>
 
       <div
-        className={`pointer-events-none fixed bottom-6 left-1/2 z-20 -translate-x-1/2 text-center text-sm uppercase tracking-[0.3em] text-white/80 transition-opacity duration-500 ${
+        className={`pointer-events-none fixed bottom-16 left-1/2 z-20 -translate-x-1/2 text-center text-xs uppercase tracking-[0.3em] text-white/70 transition-opacity duration-500 sm:bottom-6 ${
           atStart ? "opacity-100" : "opacity-0"
         }`}
         aria-hidden={!atStart}
       >
         Scroll
-        <div className="mx-auto mt-2 h-8 w-px animate-pulse bg-white/70" />
+        <div className="mx-auto mt-2 h-8 w-px animate-pulse bg-white/60" />
+      </div>
+
+      {/* Scroll track: its height sets how long the trip takes. */}
+      <div
+        className="pointer-events-none relative z-10"
+        style={{ height: `${SCROLL_PAGES * 100}vh` }}
+      >
+        <section className="absolute inset-x-0 bottom-0 flex h-screen items-end justify-center px-5 pb-[22vh]">
+          <VisitorGate />
+        </section>
       </div>
     </div>
   );
