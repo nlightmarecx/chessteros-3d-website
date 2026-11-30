@@ -8,7 +8,7 @@ import {
   education,
   experiences,
   GITHUB_URL,
-  LINKEDIN_URL,
+  COMPANY_LINKEDIN_URL,
   projects,
   skillGroups,
 } from "../constants";
@@ -19,18 +19,17 @@ const About = () => {
   return (
     <section className="max-container">
       <h1 className="head-text">
-        Hello, I&apos;m{" "}
+        Aloha, we&apos;re{" "}
         <span className="blue-gradient_text font-semibold drop-shadow">
-          Luka Bagdavadze
+          Door Inside Your Brain Studio
         </span>
       </h1>
 
       <div className="mt-5 flex flex-col gap-3 text-slate-500">
         <p>
-          Founder of DIYB Studio and Chessteros, maker, 3D designer and web
-          developer from Tbilisi, Georgia. I turn physical objects into stories:
-          hand-cast chess pieces, smart toys with NFC tags, and interactive 3D
-          web experiences.
+          We&apos;re a non-profit creative studio from Tbilisi. We turn physical
+          objects into stories: hand-cast chess pieces, smart toys with NFC
+          tags, and interactive 3D web experiences.
         </p>
         <p className="flex gap-4 font-medium">
           <a
@@ -42,7 +41,7 @@ const About = () => {
             GitHub
           </a>
           <a
-            href={LINKEDIN_URL}
+            href={COMPANY_LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
@@ -52,8 +51,12 @@ const About = () => {
         </p>
       </div>
 
+      <h2 className="mt-16 font-poppins text-2xl font-semibold sm:text-3xl">
+        Founder: <span className="blue-gradient_text">Luka Bagdavadze</span>
+      </h2>
+
       <div className="py-10 flex flex-col">
-        <h3 className="subhead-text">My Skills</h3>
+        <h3 className="subhead-text">Skills</h3>
 
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
           {skillGroups.map((group) => (
