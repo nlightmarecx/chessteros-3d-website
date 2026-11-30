@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { socialLinks } from "../constants";
 
 const Footer = () => {
+  // DIYB: the dark contact page has its own social icons and no footer.
+  if (useLocation().pathname.endsWith("/contact")) return null;
   return (
     <footer className='footer font-poppins'>
       <hr className='border-slate-200' />

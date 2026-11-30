@@ -1,16 +1,10 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaTiktok,
-  FaYoutube,
-} from "react-icons/fa";
 
 import { CTA, Loader } from "../components";
-import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
+import { VISITOR_NAME_KEY } from "../constants/social";
+import SocialIcons from "../components/SocialIcons";
 import CosmosIntro from "../scenes/CosmosIntro";
 import {
   CUBE_EDGE_COLOR,
@@ -18,14 +12,6 @@ import {
   GATE_PLACEHOLDERS,
   SCROLL_PAGES,
 } from "../scenes/cosmosConfig";
-
-const ICONS = {
-  facebook: FaFacebookF,
-  instagram: FaInstagram,
-  tiktok: FaTiktok,
-  youtube: FaYoutube,
-  linkedin: FaLinkedinIn,
-};
 
 // The menu (wordmark, links) and the social icons are shown at the start of
 // the scroll, hidden in the middle of the journey, and shown again at the end.
@@ -47,30 +33,6 @@ function usePrefersReducedMotion() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
   return reduced;
-}
-
-function SocialIcons() {
-  return (
-    <ul className="flex items-center gap-4">
-      {SOCIAL_LINKS.map(({ id, label, url }) => {
-        const Icon = ICONS[id];
-        return (
-          <li key={id}>
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              className="block text-white/60 transition-opacity hover:text-white focus-visible:text-white focus-visible:outline-none"
-            >
-              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
 }
 
 function VisitorGate({ reducedMotion }) {

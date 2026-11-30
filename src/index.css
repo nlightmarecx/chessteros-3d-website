@@ -181,3 +181,31 @@ body:has(.card[data-color="green"]:hover) {
   box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
     0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
 }
+
+/* DIYB contact page: the send button from Luka's Sign-Up Form. Cyan at rest,
+   green with a slight scale on hover, pressed in when clicked. */
+.contact-send {
+  color: rgb(47, 217, 255);
+  background-color: black;
+  background-image: linear-gradient(-10deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.35), rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.2));
+  border: solid 2px rgb(47, 217, 255);
+  transition: box-shadow 0.15s, scale 0.15s, color 0.15s, border-color 0.15s;
+}
+.contact-send:hover:not(:disabled),
+.contact-send:focus-visible {
+  color: rgb(61, 255, 47);
+  border-color: rgb(61, 255, 47);
+  background-image: linear-gradient(10deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.35), rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.2));
+  box-shadow: 0 0 3px, 0 0 5px royalblue inset;
+  scale: 1.02;
+  outline: none;
+}
+.contact-send:active:not(:disabled) {
+  scale: 0.98;
+  color: rgb(51, 245, 37);
+  box-shadow: 0 0 5px, 0 0 7px royalblue inset;
+}
+.contact-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}

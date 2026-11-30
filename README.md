@@ -108,9 +108,13 @@ npm install
 npm run dev                      # open the URL it prints, usually http://localhost:5173
 ```
 
-The contact form on `/contact` uses [EmailJS](https://www.emailjs.com). To make
-it send mail, copy `.env.example` to `.env` and fill in your own keys. Never
-commit `.env`.
+The contact form on `/contact` sends through [Web3Forms](https://web3forms.com).
+Create a free access key there with the inbox that should receive the
+messages. Locally, put it in `.env` as `VITE_WEB3FORMS_KEY` (see
+`.env.example`). For the live site, add it on GitHub as the repository
+**variable** `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions →
+Variables) and re-run the deploy. Until a key is set, the page shows a
+"being set up" note with a LinkedIn link.
 
 ### Scripts
 

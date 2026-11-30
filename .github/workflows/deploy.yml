@@ -30,6 +30,8 @@ jobs:
           # '/' for the custom domain doorinsideyourbrain.com. Set the repo variable
           # VITE_BASE to '/diym-website/' to serve from nlightmarecx.github.io/diym-website/ instead.
           VITE_BASE: ${{ vars.VITE_BASE || '/' }}
+          # Web3Forms access key for the contact form (public by design).
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
