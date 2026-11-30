@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FaFacebookF,
@@ -13,6 +13,7 @@ import { Loader } from "../components";
 import { SOCIAL_LINKS, VISITOR_NAME_KEY } from "../constants/social";
 import CosmosIntro from "../scenes/CosmosIntro";
 import {
+  CUBE_BG_OUTER,
   GATE_PLACEHOLDER_INTERVAL_MS,
   GATE_PLACEHOLDERS,
   SCROLL_PAGES,
@@ -202,6 +203,11 @@ const Cosmos = () => {
   const [overlayVisible, setOverlayVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
   const reducedMotion = usePrefersReducedMotion();
+  const [sceneReady, setSceneReady] = useState(false);
+  // Wait one frame so the first rendered frame is on screen before fading in.
+  const onSceneReady = useCallback(() => {
+    requestAnimationFrame(() => setSceneReady(true));
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -225,7 +231,10 @@ const Cosmos = () => {
   }`;
 
   return (
-    <div className="relative bg-black font-poppins text-white">
+    <div
+      className="relative font-poppins text-white"
+      style={{ backgroundColor: CUBE_BG_OUTER }}
+    >
       <div className="fixed inset-0">
         <Canvas
           camera={{ fov: 75, near: 0.1, far: 2000, position: [0, 0, 3] }}
@@ -235,10 +244,22 @@ const Cosmos = () => {
             <CosmosIntro
               progressRef={progressRef}
               reducedMotion={reducedMotion}
+              onReady={onSceneReady}
             />
           </Suspense>
         </Canvas>
       </div>
+
+      {/* Covers the canvas in the box's background colour until the scene has
+          loaded, then fades out, so nothing jumps from black to space. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[15] transition-opacity duration-[1200ms] ease-out"
+        style={{
+          backgroundColor: CUBE_BG_OUTER,
+          opacity: sceneReady ? 0 : 1,
+        }}
+      />
 
       {/* Minimal overlay on top of the scene. */}
       <header

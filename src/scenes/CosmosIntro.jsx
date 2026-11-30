@@ -1,16 +1,20 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import {
   BACKGROUND_DARKNESS,
   BACKGROUND_TEXTURE,
   CAMERA_KEYFRAMES,
+  CUBE_ART,
+  CUBE_BG_INNER,
+  CUBE_BG_OUTER,
+  CUBE_EMISSIVE,
   CUBE_IMAGE_ASPECT,
   CUBE_SIZE,
   CUBE_SPIN_SPEED,
-  CUBE_TEXTURE,
+  MAX_SCROLL_SPEED,
   MOON_BUMPINESS,
   MOON_POSITION,
   MOON_RADIUS,
@@ -100,29 +104,107 @@ function CameraRig({ progressRef }) {
   return null;
 }
 
-function LogoBox({ progressRef, motion }) {
-  const face = useTexture(CUBE_TEXTURE);
-  useSrgb(face);
+// Smooths the raw scroll position: eases toward it and caps how fast it can
+// change, so a mouse-wheel flick doesn't jerk the scene. Runs before the other
+// frame callbacks (priority -1) and writes into smoothRef.
+function ScrollSmoother({ progressRef, smoothRef }) {
+  useFrame((_, delta) => {
+    const d = Math.min(delta, 0.1);
+    const diff = progressRef.current - smoothRef.current;
+    const step = diff * (1 - Math.exp(-d * 6));
+    const max = MAX_SCROLL_SPEED * d;
+    smoothRef.current += Math.max(-max, Math.min(max, step));
+  }, -1);
+  return null;
+}
+
+// Builds the square face texture: the picture centred on a radial gradient,
+// with its top and bottom edges faded into the background.
+function useBoxFace(art) {
   const { gl } = useThree();
-  useLayoutEffect(() => {
-    face.anisotropy = gl.capabilities.getMaxAnisotropy();
-  }, [face, gl]);
+  return useMemo(() => {
+    const S = 2048;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = S;
+    const ctx = canvas.getContext("2d");
+    const bg = ctx.createRadialGradient(
+      S / 2,
+      S / 2,
+      0,
+      S / 2,
+      S / 2,
+      S * 0.72,
+    );
+    bg.addColorStop(0, CUBE_BG_INNER);
+    bg.addColorStop(1, CUBE_BG_OUTER);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, S, S);
+
+    const h = Math.round(S / CUBE_IMAGE_ASPECT);
+    const top = Math.round((S - h) / 2);
+    const pic = document.createElement("canvas");
+    pic.width = S;
+    pic.height = h;
+    const pctx = pic.getContext("2d");
+    pctx.drawImage(art.image, 0, 0, S, h);
+    // Feather the picture's top and bottom edges (and a little at the sides).
+    pctx.globalCompositeOperation = "destination-in";
+    const fv = pctx.createLinearGradient(0, 0, 0, h);
+    fv.addColorStop(0, "rgba(0,0,0,0)");
+    fv.addColorStop(0.12, "rgba(0,0,0,1)");
+    fv.addColorStop(0.88, "rgba(0,0,0,1)");
+    fv.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = fv;
+    pctx.fillRect(0, 0, S, h);
+    const fh = pctx.createLinearGradient(0, 0, S, 0);
+    fh.addColorStop(0, "rgba(0,0,0,0)");
+    fh.addColorStop(0.03, "rgba(0,0,0,1)");
+    fh.addColorStop(0.97, "rgba(0,0,0,1)");
+    fh.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = fh;
+    pctx.fillRect(0, 0, S, h);
+    ctx.drawImage(pic, 0, top);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = gl.capabilities.getMaxAnisotropy();
+    return tex;
+  }, [art, gl]);
+}
+
+const TWO_PI = Math.PI * 2;
+
+function LogoBox({ smoothRef, motion }) {
+  const art = useTexture(CUBE_ART);
+  const face = useBoxFace(art);
   const ref = useRef();
 
-  useFrame(({ clock }) => {
-    const p = progressRef.current;
-    const t = clock.elapsedTime * motion;
-    // Face-on at the top of the page; the spin fades in as the camera pulls
-    // away and fades out when scrolling back, so the logo always lands square.
-    const ramp = smoothstep(clamp01((p - 0.02) / 0.12));
-    ref.current.rotation.y = ramp * (p * 3 + t * CUBE_SPIN_SPEED.y);
-    ref.current.rotation.x = ramp * (p * 1.2 + t * CUBE_SPIN_SPEED.x);
+  useFrame((_, delta) => {
+    const d = Math.min(delta, 0.1);
+    const r = ref.current.rotation;
+    // Time-based spin that fades in once you scroll (ramp 0 → 1). When you
+    // scroll back to the top, the box eases back to face-on.
+    const ramp = smoothstep(clamp01((smoothRef.current - 0.02) / 0.1));
+    r.x += CUBE_SPIN_SPEED.x * d * motion * ramp;
+    r.y += CUBE_SPIN_SPEED.y * d * motion * ramp;
+    if (ramp < 1) {
+      const k = (1 - ramp) * (1 - Math.exp(-d * 4));
+      r.x += (Math.round(r.x / TWO_PI) * TWO_PI - r.x) * k;
+      r.y += (Math.round(r.y / TWO_PI) * TWO_PI - r.y) * k;
+    }
   });
 
   return (
     <mesh ref={ref}>
       <boxGeometry args={[CUBE_SIZE, CUBE_SIZE, CUBE_SIZE]} />
-      <meshBasicMaterial map={face} />
+      <meshStandardMaterial
+        map={face}
+        emissiveMap={face}
+        emissive="#ffffff"
+        emissiveIntensity={CUBE_EMISSIVE}
+        roughness={0.85}
+        metalness={0}
+      />
     </mesh>
   );
 }
@@ -221,9 +303,14 @@ function SpaceBackground() {
   return null;
 }
 
-export default function CosmosIntro({ progressRef, reducedMotion }) {
+export default function CosmosIntro({ progressRef, reducedMotion, onReady }) {
   const motion = reducedMotion ? REDUCED_MOTION_FACTOR : 1;
   const ambient = 0.7 * (1 - BACKGROUND_DARKNESS);
+  const smoothRef = useRef(progressRef.current);
+  // Everything above has loaded once this runs (it's inside <Suspense>).
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
   return (
     <>
       <SpaceBackground />
@@ -232,8 +319,9 @@ export default function CosmosIntro({ progressRef, reducedMotion }) {
       <directionalLight position={[40, 30, 50]} intensity={2.6} />
       <pointLight position={[5, 5, 5]} intensity={60} />
 
-      <CameraRig progressRef={progressRef} />
-      <LogoBox progressRef={progressRef} motion={motion} />
+      <ScrollSmoother progressRef={progressRef} smoothRef={smoothRef} />
+      <CameraRig progressRef={smoothRef} />
+      <LogoBox smoothRef={smoothRef} motion={motion} />
       <Torus motion={motion} />
       <Stars />
       <Moon motion={motion} />

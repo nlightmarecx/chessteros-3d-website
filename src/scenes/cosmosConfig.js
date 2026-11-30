@@ -18,11 +18,19 @@ export const TORUS_SPIN_SPEED = { x: 0.6, y: 0.3, z: 0.6 };
 
 // ---- Box with the logo -------------------------------------------------------
 export const CUBE_SIZE = 3;
-export const CUBE_TEXTURE = "/cube-face.png"; // file in website/public/
-// Width ÷ height of the picture inside the square face (the rest is black
-// letterbox). Used so the opening shot shows the picture, not the black bars.
+export const CUBE_ART = "/cube-art.png"; // the picture, file in website/public/
+// Width ÷ height of that picture. It is centred on each square face; the space
+// above and below is filled with the gradient below. Used so the opening shot
+// shows the picture, not the fill.
 export const CUBE_IMAGE_ASPECT = 1920 / 1080;
-// Idle spin once you start scrolling (the box always lands face-on at the top).
+// Face background: a radial gradient from the centre colour to the edge colour.
+export const CUBE_BG_INNER = "#2b3445";
+export const CUBE_BG_OUTER = "#141a26";
+// How much the box glows on its own, so the art stays readable in dark space
+// (0 = only lit by the scene lights, 1 = fully self-lit).
+export const CUBE_EMISSIVE = 0.6;
+// Idle spin, in radians per second. It fades in once you start scrolling and
+// the box settles face-on again when you scroll back to the top.
 export const CUBE_SPIN_SPEED = { x: 0.15, y: 0.35 };
 
 // ---- Moon --------------------------------------------------------------------
@@ -46,6 +54,10 @@ export const BACKGROUND_DARKNESS = 0.55;
 // ---- Scrolling ---------------------------------------------------------------
 // How many screen-heights the page scrolls in total. More pages = slower trip.
 export const SCROLL_PAGES = 10;
+
+// The most scroll progress the scene follows per second (1 = the whole trip in
+// one second). Stops a fast mouse-wheel flick from whipping the camera around.
+export const MAX_SCROLL_SPEED = 0.35;
 
 // Camera keyframes along the scroll (0 = top of the page, 1 = bottom).
 // `pos` is where the camera is, `look` is the point it looks at.
