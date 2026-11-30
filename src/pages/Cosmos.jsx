@@ -112,9 +112,10 @@ function VisitorGate({ reducedMotion }) {
     <form
       ref={formRef}
       onSubmit={submit}
-      className="pointer-events-auto mx-auto flex w-full max-w-md flex-col items-center gap-4 text-center"
+      className="pointer-events-auto mx-auto flex w-max max-w-full flex-col items-stretch gap-4 text-center"
     >
-      {/* Sized so the line spans about the width of the input row below. */}
+      {/* The form is exactly as wide as this line (w-max), so the input row
+          below starts and ends flush with it. */}
       <p
         className="w-full whitespace-nowrap text-center text-[clamp(1.1rem,5.2vw,1.6rem)] font-normal text-white/90"
         aria-hidden="true"
@@ -126,7 +127,7 @@ function VisitorGate({ reducedMotion }) {
         Who are you?
       </label>
       <div className="flex w-full items-stretch gap-2">
-        <div className="relative flex flex-1">
+        <div className="relative flex min-w-0 flex-1">
           <input
             ref={inputRef}
             id="visitor-name"
@@ -159,7 +160,7 @@ function VisitorGate({ reducedMotion }) {
               className="pointer-events-none absolute inset-y-0 left-5 right-4 flex items-center overflow-hidden whitespace-nowrap text-sm text-white/40 transition-opacity duration-500 sm:text-base"
               style={{ opacity: hintVisible ? 1 : 0 }}
             >
-              {GATE_PLACEHOLDERS[hintIndex]}
+              <span className="truncate">{GATE_PLACEHOLDERS[hintIndex]}</span>
             </span>
           )}
         </div>
@@ -283,7 +284,7 @@ const Cosmos = () => {
           <span
             style={gradientText("linear-gradient(90deg, #5ad1e6, #8fe388)")}
           >
-            Commission Designs, Molds, and Create your own
+            Commission Mold Designs, And Create Your Own
           </span>{" "}
           <span
             style={gradientText(
@@ -316,8 +317,8 @@ const Cosmos = () => {
           text=""
           buttonLabel={
             <>
-              <strong className="font-bold">Smart</strong> &amp;{" "}
-              <strong className="font-bold">Beautiful</strong> →
+              <strong className="font-bold">Beautiful</strong> &amp;{" "}
+              <strong className="font-bold">Smart</strong> →
             </>
           }
           hoverLabel="Contact us"
