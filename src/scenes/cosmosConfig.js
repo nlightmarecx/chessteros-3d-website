@@ -29,8 +29,8 @@ export const CUBE_SPIN_SPEED = { x: 0.15, y: 0.35 };
 // [x, y, z]: negative x is left, larger z is further back along the camera path.
 // It sits far to the left of the torus and only comes into view in the last
 // part of the scroll, when the camera turns toward it.
-export const MOON_POSITION = [-140, 5, 40];
-export const MOON_RADIUS = 45;
+export const MOON_POSITION = [-120, 10, 143];
+export const MOON_RADIUS = 30;
 export const MOON_SPIN_SPEED = { x: 0.01, y: 0.06 };
 // Strength of the moon's surface bumps (0 = smooth, 1 = full relief).
 export const MOON_BUMPINESS = 0.35;
@@ -64,11 +64,11 @@ export const CAMERA_KEYFRAMES = [
   }, // far out in space; the moon is still out of view, off to the left
   {
     at: 1,
-    pos: [-40, 8, 120],
-    look: [-68, 3, 24],
-    posNarrow: [-40, 8, 260],
-    lookNarrow: [-54, 6, 161],
-  }, // turned toward the moon: moon big on the left, torus and box small on the right
+    pos: [-80, 10, 200],
+    look: [-91, 9, 101],
+    posNarrow: [-80, 10, 330],
+    lookNarrow: [-79, 9, 230],
+  }, // close to the moon (big, left); torus and box far away, small, on the right
 ];
 
 // When "reduce motion" is on in the visitor's system settings, all idle spins
