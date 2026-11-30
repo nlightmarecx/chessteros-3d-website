@@ -121,6 +121,7 @@ function Grass({ count, motion }) {
     const p = new THREE.Vector3();
     const s = new THREE.Vector3();
     const e = new THREE.Euler();
+    const tint = new THREE.Color();
     const [hMin, hMax] = GRASS_HEIGHT;
     for (let i = 0; i < count; i += 1) {
       // Uniform random point on the sphere.
@@ -135,10 +136,15 @@ function Grass({ count, motion }) {
       qTilt.setFromEuler(e);
       q.multiply(qYaw).multiply(qTilt);
       const h = hMin + Math.random() * (hMax - hMin);
-      s.set(0.4 + Math.random() * 0.3, h, 1);
+      s.set(0.18 + Math.random() * 0.14, h, 1);
       ref.current.setMatrixAt(i, m.compose(p, q, s));
+      // Slight per-blade colour variation (brightness and hue).
+      tint.setHSL(0.3 + (Math.random() - 0.5) * 0.06, 0.5, 0.5);
+      tint.multiplyScalar(1.4 + (Math.random() - 0.5) * 0.5);
+      ref.current.setColorAt(i, tint);
     }
     ref.current.instanceMatrix.needsUpdate = true;
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
   }, [count]);
 
   useFrame(({ clock }) => {

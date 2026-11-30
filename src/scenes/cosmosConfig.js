@@ -39,14 +39,14 @@ export const PLANET_POSITION = [-87, 8, 49];
 export const PLANET_RADIUS = 30;
 // Spin around the rose's axis (radians per second), so the rose stays in view.
 export const PLANET_SPIN_SPEED = 0.05;
-export const PLANET_SOIL_COLOR = "#4a8a1f"; // the ground under the grass
+export const PLANET_SOIL_COLOR = "#2d5a17"; // the ground under the grass
 
 // Grass blades on the planet. More = denser but heavier for the computer.
-export const GRASS_COUNT = 16000;
-export const GRASS_COUNT_LOW = 3000; // used on phones and slower computers
-export const GRASS_HEIGHT = [1.4, 3.2]; // [shortest, tallest] blade
-export const GRASS_COLOR_ROOT = "#2e6b16"; // deep green at the bottom
-export const GRASS_COLOR_TIP = "#e8ec5a"; // warm yellow-green at the tip
+export const GRASS_COUNT = 32000;
+export const GRASS_COUNT_LOW = 7000; // used on phones and slower computers
+export const GRASS_HEIGHT = [0.9, 2.1]; // [shortest, tallest] blade
+export const GRASS_COLOR_ROOT = "#1f4d12"; // deep green at the bottom
+export const GRASS_COLOR_TIP = "#4f9a2a"; // lighter green at the tip
 export const GRASS_WIND = 1; // 0 = still, 1 = gentle breeze, 2 = windy
 
 // The rose on top of the planet.
