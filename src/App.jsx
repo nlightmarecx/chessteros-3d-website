@@ -8,7 +8,7 @@ const App = () => {
     <main className="bg-slate-300/20">
       <Router>
         <Routes>
-          {/* New: the Chessteros cosmic intro is the landing page. */}
+          {/* New: the DIYM cosmic intro is the landing page. */}
           <Route path="/" element={<Cosmos />} />
 
           {/* Adrian Hajdin's portfolio, unchanged; his Home is now /island. */}
