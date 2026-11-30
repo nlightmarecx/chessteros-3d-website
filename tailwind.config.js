@@ -6,6 +6,15 @@ export default {
   ],
   theme: {
     extend: {
+      keyframes: {
+        "hint-slide": {
+          "0%, 100%": { transform: "translateX(-9px)" },
+          "50%": { transform: "translateX(9px)" },
+        },
+      },
+      animation: {
+        "hint-slide": "hint-slide 1.6s ease-in-out infinite",
+      },
       colors: {
         gray: {
           200: "#D5DAE1"

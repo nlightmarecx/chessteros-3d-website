@@ -3,6 +3,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 
 import sakura from "../assets/sakura.mp3";
 import { HomeInfo, Loader } from "../components";
+import IslandHint from "../components/IslandHint";
 import { soundoff, soundon } from "../assets/icons";
 import { Bird, Island, Plane, Sky } from "../models";
 
@@ -112,6 +113,9 @@ const Home = () => {
           className='w-10 h-10 cursor-pointer object-contain'
         />
       </div>
+
+      {/* DIYB: tells visitors they can drag or swipe to rotate the island. */}
+      <IslandHint />
     </section>
   );
 };
