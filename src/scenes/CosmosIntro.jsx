@@ -18,6 +18,7 @@ import {
 } from "./cosmosConfig";
 import Donut from "./Donut";
 import GrassPlanet from "./GrassPlanet";
+import Showcase from "./Showcase";
 
 // All tunable numbers live in ./cosmosConfig.js. This file is the machinery.
 
@@ -232,6 +233,7 @@ export default function CosmosIntro({ progressRef, reducedMotion, onReady }) {
       <CameraRig progressRef={smoothRef} />
       <LogoBox smoothRef={smoothRef} motion={motion} />
       <Donut motion={motion} />
+      <Showcase smoothRef={smoothRef} motion={motion} />
       <Stars />
       <GrassPlanet motion={motion} />
     </>

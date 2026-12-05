@@ -135,3 +135,27 @@ export const GATE_PLACEHOLDERS = [
   "Non-Government Organization",
 ];
 export const GATE_PLACEHOLDER_INTERVAL_MS = 2500;
+
+// ---- Mid-journey showcase (text on the left, an object on the right) ---------
+// Each entry shows while the scroll is between `from` and `to` (0 = top of the
+// page, 1 = bottom). `source` is a file in website/public/: a 3D model
+// ("models/name.glb") or a picture ("images/name.png"). Leave it null to show
+// the built-in placeholder ("chess" = a chess piece, "mold" = a two-part mold).
+export const SHOWCASE_ITEMS = [
+  {
+    title: "We Concept Art, 3D Design, & Print",
+    from: 0.16,
+    to: 0.4,
+    source: null,
+    placeholder: "chess",
+  },
+  {
+    title: "We Make Multi-Part Silicone Mold Frames, and Cast Silicone Molds",
+    from: 0.44,
+    to: 0.64,
+    source: null,
+    placeholder: "mold",
+  },
+];
+// Size of the showcase object (world units; 1 ≈ a hand-held object up close).
+export const SHOWCASE_SCALE = 1;

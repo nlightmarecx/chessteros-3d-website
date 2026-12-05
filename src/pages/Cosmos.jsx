@@ -9,6 +9,7 @@ import SocialIcons from "../components/SocialIcons";
 import CosmosIntro from "../scenes/CosmosIntro";
 import {
   CUBE_EDGE_COLOR,
+  SHOWCASE_ITEMS,
   GATE_PLACEHOLDER_INTERVAL_MS,
   GATE_PLACEHOLDERS,
   SCROLL_PAGES,
@@ -179,6 +180,7 @@ const Cosmos = () => {
   const progressRef = useRef(0);
   const planetTextRef = useRef(null);
   const planetCtaRef = useRef(null);
+  const showcaseRefs = useRef([]);
   const [overlayVisible, setOverlayVisible] = useState(true);
   const [introVisible, setIntroVisible] = useState(true);
   const [atStart, setAtStart] = useState(true);
@@ -194,6 +196,16 @@ const Cosmos = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       progressRef.current = Math.min(1, Math.max(0, p));
+      // Mid-journey texts: fade in and out across each item's scroll window.
+      SHOWCASE_ITEMS.forEach(({ from, to }, i) => {
+        const el = showcaseRefs.current[i];
+        if (!el) return;
+        const fadeIn = Math.min(1, Math.max(0, (p - from) / 0.035));
+        const fadeOut = Math.min(1, Math.max(0, (to - p) / 0.035));
+        const v = Math.min(fadeIn, fadeOut);
+        el.style.opacity = String(v * v * (3 - 2 * v));
+        el.style.transform = `translateY(calc(-50% + ${(1 - v) * 16}px))`;
+      });
       if (planetTextRef.current) {
         const t = Math.min(
           1,
@@ -256,6 +268,31 @@ const Cosmos = () => {
           opacity: sceneReady ? 0 : 1,
         }}
       />
+
+      {/* Mid-journey texts (left; above the object on phones). The objects
+          themselves are drawn in the 3D scene (src/scenes/Showcase.jsx). */}
+      {SHOWCASE_ITEMS.map((item, i) => (
+        <div
+          key={item.title}
+          ref={(el) => {
+            showcaseRefs.current[i] = el;
+          }}
+          aria-hidden="true"
+          className="pointer-events-none fixed left-[6vw] right-[6vw] top-[30%] z-10 sm:right-auto sm:top-1/2"
+          style={{ opacity: 0, transform: "translateY(-50%)" }}
+        >
+          <h2
+            className="max-w-[18ch] font-display font-extrabold leading-[1.1] text-white"
+            style={{
+              fontSize: "clamp(1.45rem, 3vw, 3rem)",
+              textShadow:
+                "0 3px 14px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.6)",
+            }}
+          >
+            {item.title}
+          </h2>
+        </div>
+      ))}
 
       {/* Headline over the planet, fading in as it comes into view. Only the
           button takes clicks; the rest lets the pointer through. */}
