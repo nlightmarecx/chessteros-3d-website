@@ -95,13 +95,11 @@ function VisitorGate({ reducedMotion }) {
 
   const submit = (e) => {
     e.preventDefault();
+    // An empty box is fine: the visitor goes in without a name.
     const trimmed = name.trim();
-    if (!trimmed) {
-      inputRef.current?.focus();
-      return;
-    }
     try {
-      window.sessionStorage.setItem(VISITOR_NAME_KEY, trimmed);
+      if (trimmed) window.sessionStorage.setItem(VISITOR_NAME_KEY, trimmed);
+      else window.sessionStorage.removeItem(VISITOR_NAME_KEY);
     } catch {
       // Storage can be blocked (private mode); the gate still works.
     }
@@ -167,7 +165,6 @@ function VisitorGate({ reducedMotion }) {
         <button
           type="submit"
           className="min-h-[44px] min-w-[44px] whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-4 text-base font-medium text-white backdrop-blur-sm transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40"
-          disabled={!name.trim()}
         >
           Go →
         </button>
