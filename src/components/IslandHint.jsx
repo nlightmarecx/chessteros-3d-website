@@ -1,6 +1,6 @@
 import { useProgress } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
-import { FaArrowLeft, FaArrowRight, FaHandPointer } from "react-icons/fa";
+import { FaArrowDown, FaArrowUp, FaHandPointer } from "react-icons/fa";
 
 // How long without interaction before the hint comes back (once).
 const REMIND_AFTER_MS = 8000;
@@ -11,12 +11,8 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const isTouchDevice = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(pointer: coarse)").matches;
-
-// A small pill near the bottom centre that tells visitors to drag (or swipe,
-// or use the arrow keys) to rotate the island. It appears once the island has
+// A small pill near the bottom centre that tells visitors to scroll (or swipe,
+// drag, or use the arrow keys) to rotate the island. It appears once the island has
 // loaded, fades away on the first drag/swipe/arrow key, and comes back once
 // after REMIND_AFTER_MS without interaction. It never blocks the canvas.
 const IslandHint = () => {
@@ -25,7 +21,6 @@ const IslandHint = () => {
   const [visible, setVisible] = useState(false);
   const stage = useRef("waiting"); // waiting → shown → dismissed → reminded → done
   const remindTimer = useRef(null);
-  const [touch] = useState(isTouchDevice);
   const [reduced] = useState(prefersReducedMotion);
 
   // Show it once the island is ready.
@@ -67,7 +62,10 @@ const IslandHint = () => {
     const onMove = (e) => {
       if (!down) return;
       const p = e.touches ? e.touches[0] : e;
-      if (Math.abs(p.clientX - down.x) > DRAG_THRESHOLD_PX) {
+      if (
+        Math.abs(p.clientX - down.x) > DRAG_THRESHOLD_PX ||
+        Math.abs(p.clientY - down.y) > DRAG_THRESHOLD_PX
+      ) {
         down = null;
         interacted();
       }
@@ -75,6 +73,7 @@ const IslandHint = () => {
     const onUp = () => {
       down = null;
     };
+    const onWheel = () => interacted();
     const onKey = (e) => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") interacted();
     };
@@ -92,6 +91,7 @@ const IslandHint = () => {
     });
     window.addEventListener("touchend", onUp, true);
     window.addEventListener("keydown", onKey, true);
+    window.addEventListener("wheel", onWheel, { passive: true, capture: true });
     return () => {
       clearTimeout(remindTimer.current);
       window.removeEventListener("pointerdown", onDown, true);
@@ -101,6 +101,7 @@ const IslandHint = () => {
       window.removeEventListener("touchmove", onMove, true);
       window.removeEventListener("touchend", onUp, true);
       window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("wheel", onWheel, true);
     };
   }, []);
 
@@ -117,15 +118,15 @@ const IslandHint = () => {
         style={{ backgroundColor: "rgba(20, 26, 38, 0.72)" }}
       >
         <span className="flex items-center gap-1.5" aria-hidden="true">
-          <FaArrowLeft className="h-3 w-3 opacity-70" />
+          <FaArrowUp className="h-3 w-3 opacity-70" />
           <span className="relative inline-flex w-8 justify-center">
             <FaHandPointer
-              className={`h-4 w-4 ${reduced ? "" : "animate-hint-slide"}`}
+              className={`h-4 w-4 ${reduced ? "" : "animate-hint-scroll"}`}
             />
           </span>
-          <FaArrowRight className="h-3 w-3 opacity-70" />
+          <FaArrowDown className="h-3 w-3 opacity-70" />
         </span>
-        <span>{touch ? "Swipe to explore" : "Drag to explore ←  →"}</span>
+        <span>Scroll to explore</span>
       </div>
     </div>
   );

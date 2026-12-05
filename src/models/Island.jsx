@@ -30,6 +30,9 @@ export function Island({
 
   // Use a ref for the last mouse x position
   const lastX = useRef(0);
+  // DIYB: last touch y position, so swiping up/down also rotates the island.
+  const lastY = useRef(0);
+  const wheelTimer = useRef(null);
   // Use a ref for rotation speed
   const rotationSpeed = useRef(0);
   // Define a damping factor to control rotation damping
@@ -108,6 +111,7 @@ export function Island({
   
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     lastX.current = clientX;
+    lastY.current = e.touches ? e.touches[0].clientY : e.clientY;
   }
   
   const handleTouchEnd = (e) => {
@@ -122,13 +126,29 @@ export function Island({
   
     if (isRotating) {
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      // DIYB: a vertical swipe turns the island too (swipe up = forward).
+      const dy = (lastY.current - clientY) / viewport.height;
+      lastY.current = clientY;
       const delta = (clientX - lastX.current) / viewport.width;
+      const turn = Math.abs(dy) > Math.abs(delta) ? -dy * 0.6 : delta;
   
-      islandRef.current.rotation.y += delta * 0.01 * Math.PI;
+      islandRef.current.rotation.y += turn * 0.01 * Math.PI;
       lastX.current = clientX;
-      rotationSpeed.current = delta * 0.01 * Math.PI;
+      rotationSpeed.current = turn * 0.01 * Math.PI;
     }
   }
+
+  // DIYB: scrolling (mouse wheel / trackpad) rotates the island. It counts as
+  // rotating for a moment, so the info boxes update, then eases out.
+  const handleWheel = (e) => {
+    const step = Math.max(-60, Math.min(60, e.deltaY)) * -0.0009;
+    islandRef.current.rotation.y += step;
+    rotationSpeed.current = step * 0.6;
+    setIsRotating(true);
+    clearTimeout(wheelTimer.current);
+    wheelTimer.current = setTimeout(() => setIsRotating(false), 180);
+  };
 
   useEffect(() => {
     // Add event listeners for pointer and keyboard events
@@ -141,6 +161,7 @@ export function Island({
     canvas.addEventListener("touchstart", handleTouchStart);
     canvas.addEventListener("touchend", handleTouchEnd);
     canvas.addEventListener("touchmove", handleTouchMove);
+    window.addEventListener("wheel", handleWheel, { passive: true });
 
     // Remove event listeners when component unmounts
     return () => {
@@ -148,6 +169,7 @@ export function Island({
       canvas.removeEventListener("pointerup", handlePointerUp);
       canvas.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keyup", handleKeyUp);
       canvas.removeEventListener("touchstart", handleTouchStart);
       canvas.removeEventListener("touchend", handleTouchEnd);

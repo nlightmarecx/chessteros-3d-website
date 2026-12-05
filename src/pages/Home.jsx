@@ -30,12 +30,13 @@ const Home = () => {
     let screenScale, screenPosition;
 
     // If screen width is less than 768px, adjust the scale and position
+    // DIYB: the plane flies in the top-left part of the screen.
     if (window.innerWidth < 768) {
-      screenScale = [1.5, 1.5, 1.5];
-      screenPosition = [0, -1.5, 0];
+      screenScale = [1.2, 1.2, 1.2];
+      screenPosition = [-0.55, 0.7, 0];
     } else {
-      screenScale = [3, 3, 3];
-      screenPosition = [0, -4, -4];
+      screenScale = [2.4, 2.4, 2.4];
+      screenPosition = [-7.5, 1.6, -4];
     }
 
     return [screenScale, screenPosition];

@@ -11,9 +11,14 @@ export default {
           "0%, 100%": { transform: "translateX(-9px)" },
           "50%": { transform: "translateX(9px)" },
         },
+        "hint-scroll": {
+          "0%, 100%": { transform: "translateY(-5px)" },
+          "50%": { transform: "translateY(5px)" },
+        },
       },
       animation: {
         "hint-slide": "hint-slide 1.6s ease-in-out infinite",
+        "hint-scroll": "hint-scroll 1.6s ease-in-out infinite",
       },
       colors: {
         gray: {
