@@ -1,4 +1,20 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Alternates between the main label (restMs) and the hover label (altMs).
+function useAutoSwap(enabled, restMs, altMs) {
+  const [alt, setAlt] = useState(false);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const id = setTimeout(() => setAlt((a) => !a), alt ? altMs : restMs);
+    return () => clearTimeout(id);
+  }, [enabled, alt, restMs, altMs]);
+  return enabled && alt;
+}
 
 // The cyan → green → red of the "Door Inside Your Brain" artwork.
 const GRADIENT = "linear-gradient(90deg, #22b8cf, #5fd38d, #ef4444)";
@@ -13,30 +29,40 @@ const GLOW_HOVER =
  * variant="outline" transparent with a thin light border
  *
  * With `hoverLabel`, the label swaps to it on hover or keyboard focus.
+ * With `autoSwap`, it also swaps by itself: `label` for restMs, then
+ * `hoverLabel` for altMs, on repeat.
  */
 export const CTAButton = ({
   to = "/contact",
   label,
   hoverLabel,
   variant = "glow",
+  autoSwap = false,
+  restMs = 3000,
+  altMs = 1000,
 }) => {
   const swap = Boolean(hoverLabel) && hoverLabel !== label;
+  const showAlt = useAutoSwap(swap && autoSwap, restMs, altMs);
+  const [reduced] = useState(prefersReducedMotion);
+  const motion = reduced ? "" : "transition-all duration-300";
+  const mainState = showAlt
+    ? "-translate-y-3 opacity-0"
+    : "group-hover:-translate-y-3 group-hover:opacity-0 group-focus-visible:-translate-y-3 group-focus-visible:opacity-0";
+  const altState = showAlt
+    ? "translate-y-0 opacity-100"
+    : "translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100";
   const labels = (
     <>
       <span
         aria-hidden={swap || undefined}
-        className={
-          swap
-            ? "transition-all duration-300 group-hover:-translate-y-3 group-hover:opacity-0 group-focus-visible:-translate-y-3 group-focus-visible:opacity-0"
-            : ""
-        }
+        className={swap ? `${motion} ${mainState}` : ""}
       >
         {label}
       </span>
       {swap && (
         <span
           aria-hidden="true"
-          className={`absolute inset-0 flex translate-y-3 items-center justify-center opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 ${
+          className={`absolute inset-0 flex items-center justify-center ${motion} ${altState} ${
             variant === "glow" ? "bg-clip-text text-transparent" : ""
           }`}
           style={variant === "glow" ? { backgroundImage: GRADIENT } : undefined}
@@ -113,6 +139,7 @@ const CTA = ({
   to = "/contact",
   tone = "light",
   align = "center",
+  autoSwap = false,
   className = "",
 }) => {
   const textColour = tone === "dark" ? "text-white/90" : "text-black-500";
@@ -129,7 +156,12 @@ const CTA = ({
           {text}
         </p>
       )}
-      <CTAButton to={to} label={buttonLabel} hoverLabel={hoverLabel} />
+      <CTAButton
+        to={to}
+        label={buttonLabel}
+        hoverLabel={hoverLabel}
+        autoSwap={autoSwap}
+      />
     </div>
   );
 };

@@ -322,6 +322,7 @@ const Cosmos = () => {
             </>
           }
           hoverLabel="Contact us"
+          autoSwap
         />
       </div>
 
