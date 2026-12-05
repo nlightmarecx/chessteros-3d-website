@@ -51,6 +51,10 @@ export const PLANET_RADIUS = 30;
 // Spin around the rose's axis (radians per second), so the rose stays in view.
 export const PLANET_SPIN_SPEED = 0.05;
 export const PLANET_SOIL_COLOR = "#2d5a17"; // the ground under the grass
+// How lumpy the planet is (0 = perfect sphere, 0.15 = very bumpy), and how
+// many craters it has. The top, where the rose and prince stand, stays smooth.
+export const PLANET_BUMPINESS = 0.14;
+export const PLANET_CRATERS = 7;
 
 // Grass blades on the planet. More = denser but heavier for the computer.
 export const GRASS_COUNT = 32000;
@@ -59,11 +63,24 @@ export const GRASS_HEIGHT = [0.9, 2.1]; // [shortest, tallest] blade
 export const GRASS_COLOR_ROOT = "#1f4d12"; // deep green at the bottom
 export const GRASS_COLOR_TIP = "#4f9a2a"; // lighter green at the tip
 export const GRASS_WIND = 1; // 0 = still, 1 = gentle breeze, 2 = windy
+// Patchy grass: bigger GRASS_PATCH_SCALE = smaller, more numerous patches;
+// GRASS_DENSITY_VARIATION 0 = even everywhere, 1 = very patchy;
+// GRASS_BALD_AMOUNT 0 = no bald spots, 0.4 = lots of bare ground.
+export const GRASS_PATCH_SCALE = 2.4;
+export const GRASS_DENSITY_VARIATION = 0.85;
+export const GRASS_BALD_AMOUNT = 0.32;
 
 // The rose on top of the planet.
 export const ROSE_COLOR = "#e0412b"; // red-orange bloom
 // Height of the rose in world units (the planet radius is 30).
 export const ROSE_SCALE = 9.2;
+
+// The Little Prince beside the rose: a picture in website/public/images/.
+// PRINCE_SCALE is his height in world units (the rose is ROSE_SCALE tall);
+// PRINCE_OFFSET is how far from the rose he stands (an angle, in radians).
+export const PRINCE_IMAGE = `${import.meta.env.BASE_URL}images/little-prince.png`;
+export const PRINCE_SCALE = 9;
+export const PRINCE_OFFSET = 0.2;
 
 // ---- Space -------------------------------------------------------------------
 export const STAR_COUNT = 200;
