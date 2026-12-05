@@ -6,10 +6,21 @@
 //  Speeds are in radians per second (6.28 = one full turn per second).
 // =============================================================================
 
-// ---- Torus (the big ring around the box) ------------------------------------
-export const TORUS_COLOR = "#2b3445"; // deep blue-grey
-export const TORUS_ROUGHNESS = 0.8; // 0 = glossy, 1 = fully matte
-export const TORUS_METALNESS = 0.2; // 0 = plastic, 1 = metal
+// ---- Donut (the big ring around the box) ------------------------------------
+// The ring is a donut: baked dough, pink icing on top, and sprinkles.
+export const DONUT_DOUGH_COLOR = "#c98a4b"; // warm baked brown
+export const ICING_COLOR = "#f5a3c7"; // pink
+export const SPRINKLE_COLORS = [
+  "#ffffff",
+  "#ffd23f",
+  "#3fc1ff",
+  "#ff5e7e",
+  "#7ee081",
+  "#b388ff",
+];
+export const SPRINKLE_COUNT = 420; // how many sprinkles on the icing
+export const TORUS_ROUGHNESS = 0.75; // dough: 0 = glossy, 1 = fully matte
+export const TORUS_METALNESS = 0; // dough: 0 = plastic, 1 = metal
 export const TORUS_RADIUS = 10; // distance from the centre to the middle of the tube
 export const TORUS_TUBE = 2.4; // thickness of the tube
 // How fast the torus tumbles around each axis. Bigger = faster; 0 = no spin

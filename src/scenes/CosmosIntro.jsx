@@ -15,13 +15,8 @@ import {
   REDUCED_MOTION_FACTOR,
   STAR_COUNT,
   STAR_SPREAD,
-  TORUS_COLOR,
-  TORUS_METALNESS,
-  TORUS_RADIUS,
-  TORUS_ROUGHNESS,
-  TORUS_SPIN_SPEED,
-  TORUS_TUBE,
 } from "./cosmosConfig";
+import Donut from "./Donut";
 import GrassPlanet from "./GrassPlanet";
 
 // All tunable numbers live in ./cosmosConfig.js. This file is the machinery.
@@ -168,28 +163,6 @@ function LogoBox({ smoothRef, motion }) {
   );
 }
 
-function Torus({ motion }) {
-  const ref = useRef();
-
-  useFrame((_, delta) => {
-    const d = Math.min(delta, 0.1) * motion; // frame-rate independent
-    ref.current.rotation.x += TORUS_SPIN_SPEED.x * d;
-    ref.current.rotation.y += TORUS_SPIN_SPEED.y * d;
-    ref.current.rotation.z += TORUS_SPIN_SPEED.z * d;
-  });
-
-  return (
-    <mesh ref={ref}>
-      <torusGeometry args={[TORUS_RADIUS, TORUS_TUBE, 32, 128]} />
-      <meshStandardMaterial
-        color={TORUS_COLOR}
-        roughness={TORUS_ROUGHNESS}
-        metalness={TORUS_METALNESS}
-      />
-    </mesh>
-  );
-}
-
 function Stars() {
   const ref = useRef();
   const positions = useMemo(() => {
@@ -258,7 +231,7 @@ export default function CosmosIntro({ progressRef, reducedMotion, onReady }) {
       <ScrollSmoother progressRef={progressRef} smoothRef={smoothRef} />
       <CameraRig progressRef={smoothRef} />
       <LogoBox smoothRef={smoothRef} motion={motion} />
-      <Torus motion={motion} />
+      <Donut motion={motion} />
       <Stars />
       <GrassPlanet motion={motion} />
     </>

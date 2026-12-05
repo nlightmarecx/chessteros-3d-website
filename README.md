@@ -60,8 +60,9 @@ Open `src/scenes/cosmosConfig.js`. Every setting has a comment. The most useful:
 
 | Setting               | What it changes                                           |
 | --------------------- | --------------------------------------------------------- |
-| `TORUS_SPIN_SPEED`    | How fast the torus tumbles, per axis (radians per second) |
-| `TORUS_COLOR`         | Torus colour (start: deep blue-grey `#2b3445`)            |
+| `TORUS_SPIN_SPEED`    | How fast the donut tumbles, per axis (radians per second) |
+| `DONUT_DOUGH_COLOR`   | Dough colour; `ICING_COLOR` for the icing                 |
+| `SPRINKLE_COLORS`     | Sprinkle colours; `SPRINKLE_COUNT` for how many           |
 | `CUBE_SPIN_SPEED`     | How fast the logo box spins once you scroll               |
 | `PLANET_POSITION`     | Where the planet is: `[x, y, z]`, negative x = left       |
 | `PLANET_RADIUS`       | Planet size                                               |
